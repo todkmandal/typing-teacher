@@ -1,0 +1,10 @@
+{
+  "name": "टाइपिंग टीचर (Typing Teacher)",
+  "short_name": "Typing Teacher",
+  "description": "Hindi and English typing practice app with levels, full-page tests, shortcuts, and progress tracker.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1a73e8"
+}
