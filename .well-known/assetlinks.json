@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.todkmandal.twa",
+        "sha256_cert_fingerprints": ["7F:73:81:FB:D9:C9:E7:EC:5E:B0:70:6B:2A:F8:28:C5:30:53:3D:A8:98:40:3E:E0:0E:9C:F4:43:C0:A3:F4:3A"]
+      }
+    }]
