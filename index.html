@@ -8,7 +8,6 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
   <style>
-    :root {
       --bg: #0f172a;
       --card: #1e293b;
       --card-2: #0b1220;
@@ -33,11 +32,14 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100dvh;
+      min-height: 100dvh;
+      height: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: var(--eng-font), var(--hindi-font);
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     body.mode-hi,
@@ -50,13 +52,12 @@
     .app {
       width: 100%;
       max-width: 980px;
-      height: 100dvh;
+      min-height: 100dvh;
       margin: 0 auto;
       padding: 6px 8px 8px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      overflow: hidden;
     }
 
     /* कॉम्पैक्ट टॉप बार */
@@ -177,7 +178,7 @@
     .stat-label { color: var(--muted); }
     .stat-val { font-weight: 700; }
 
-    /* मुख्य प्रैक्टिस क्षेत्र: टेक्स्ट और इनपुट बॉक्स को बड़ा स्थान */
+    /* मुख्य प्रैक्टिस क्षेत्र */
     .practice-card {
       flex: 1 1 auto;
       min-height: 0;
@@ -188,7 +189,6 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      overflow: hidden;
     }
 
     /* 1-8 लाइन/वाक्य का छोटा कॉम्पैक्ट बार */
@@ -242,10 +242,10 @@
       padding: 0 2px;
     }
 
-    /* बड़ा और स्पष्ट प्रैक्टिस टेक्स्ट बॉक्स */
+    /* प्रैक्टिस टेक्स्ट बॉक्स */
     .text-viewport {
-      flex: 1.25 1 0;
-      min-height: 92px;
+      flex: 1.15 1 auto;
+      min-height: 84px;
       overflow-y: auto;
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -281,10 +281,10 @@
       border-radius: 4px;
     }
 
-    /* बड़ा टाइपिंग इनपुट बॉक्स */
+    /* टाइपिंग इनपुट बॉक्स */
     #typingInput {
-      flex: 1 1 0;
-      min-height: 76px;
+      flex: 1 0 74px;
+      min-height: 74px;
       width: 100%;
       resize: none;
       padding: 10px 12px;
@@ -297,7 +297,7 @@
       font-size: clamp(1.32rem, 5.2vw, 1.68rem);
     }
 
-    /* वर्चुअल कीबोर्ड (छोटा और कॉम्पैक्ट) */
+    /* वर्चुअल कीबोर्ड */
     .vkeyboard {
       display: none;
       flex-direction: column;
@@ -347,15 +347,89 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     th, td { padding: 6px; border-bottom: 1px solid var(--border); text-align: left; }
 
-    /* लैंडस्केप मोड में एक स्क्रीन फिट */
-    @media (orientation: landscape) and (max-height: 520px) {
-      .app { padding: 4px 8px; gap: 4px; }
-      .topbar { padding: 4px 8px; gap: 3px; }
-      .text-viewport { font-size: clamp(1.15rem, 3.2vw, 1.45rem); line-height: 1.55; min-height: 64px; }
-      #typingInput { font-size: clamp(1.15rem, 3.2vw, 1.4rem); min-height: 52px; padding: 6px 10px; }
-      .vk-key { height: 24px; }
+    /* लैंडस्केप और कम ऊंचाई वाले मोड में टाइपिंग बॉक्स को बिना कटे फिट रखने के लिए */
+    @media (orientation: landscape), (max-height: 620px) {
+      html, body {
+        height: auto;
+        min-height: 100dvh;
+      }
+
+      .app {
+        height: auto;
+        min-height: 100dvh;
+        padding: 4px 8px 14px;
+        gap: 4px;
+      }
+
+      .topbar {
+        padding: 4px 8px;
+        gap: 3px;
+      }
+
+      .top-line-2 select,
+      .small-btn {
+        min-height: 28px;
+        padding: 2px 6px;
+      }
+
+      .stats {
+        gap: 4px;
+      }
+
+      .stat-box {
+        padding: 3px 5px;
+      }
+
+      .practice-card {
+        padding: 6px 8px;
+        gap: 4px;
+      }
+
+      .line-strip {
+        padding: 3px 6px;
+      }
+
+      .line-chip {
+        height: 22px;
+        min-width: 24px;
+      }
+
+      .hint-mini {
+        font-size: 0.76rem;
+      }
+
+      .text-viewport {
+        flex: 0 1 auto;
+        height: clamp(62px, 24dvh, 110px);
+        min-height: 58px;
+        font-size: clamp(1.12rem, 3vw, 1.4rem);
+        line-height: 1.5;
+        padding: 6px 10px;
+      }
+
+      body.mode-hi .text-viewport {
+        font-size: clamp(1.18rem, 3.2vw, 1.45rem);
+        line-height: 1.6;
+      }
+
+      #typingInput {
+        flex: 0 0 auto;
+        height: clamp(64px, 24dvh, 105px);
+        min-height: 62px;
+        font-size: clamp(1.12rem, 3vw, 1.38rem);
+        line-height: 1.4;
+        padding: 6px 10px;
+      }
+
+      body.mode-hi #typingInput {
+        font-size: clamp(1.18rem, 3.2vw, 1.42rem);
+      }
+
+      .vk-key {
+        height: 24px;
+      }
     }
-  </style>
+</style>
 </head>
 <body class="mode-hi">
   <div class="app">
