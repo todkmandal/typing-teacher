@@ -1,13 +1,13 @@
 package io.github.todkmandal.twa;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import androidx.appcompat.app.AppCompatActivity;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
 
     private WebView webView;
 
@@ -34,7 +34,6 @@ public class MainActivity extends AppCompatActivity {
                 if (url == null || url.startsWith("file:///android_asset/") || url.startsWith("about:blank")) {
                     return false;
                 }
-                // यदि ऐप के भीतर किसी बाहरी लिंक पर क्लिक हो तो उसी WebView में खोलें
                 view.loadUrl(url);
                 return true;
             }
