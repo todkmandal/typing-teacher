@@ -1,1 +1,648 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>टाइपिंग टीचर (Typing Teacher)</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+      --radius: 12px;
+      --hindi-font: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", sans-serif;
+      --eng-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--eng-font), var(--hindi-font);
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body.mode-hi,
+    body.mode-hi select,
+    body.mode-hi textarea,
+    body.mode-hi input[type="text"] {
+      font-family: var(--hindi-font);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 980px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 6px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* कॉम्पैक्ट टॉप बार */
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .top-line-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: clamp(0.92rem, 3.3vw, 1.08rem);
+      white-space: nowrap;
+    }
+
+    .mini-badges {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mini-badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    .mini-badge.otg-on {
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+
+    .top-line-2 {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    select, button, textarea, input[type="text"] {
+      font-family: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    .top-line-2 select {
+      flex: 1 1 125px;
+      min-height: 32px;
+      padding: 4px 6px;
+      font-size: clamp(0.78rem, 2.8vw, 0.9rem);
+    }
+
+    .small-btn {
+      min-height: 32px;
+      padding: 4px 8px;
+      font-size: clamp(0.75rem, 2.6vw, 0.85rem);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .small-btn.primary {
+      background: var(--accent);
+      color: #062033;
+      border-color: transparent;
+    }
+
+    .small-btn.success {
+      background: var(--accent-2);
+      color: #052e16;
+      border-color: transparent;
+    }
+
+    .small-btn.warn {
+      background: var(--warn);
+      color: #271700;
+      border-color: transparent;
+    }
+
+    /* पतली स्टैट्स पट्टी */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: clamp(0.74rem, 2.5vw, 0.86rem);
+    }
+
+    .stat-label { color: var(--muted); }
+    .stat-val { font-weight: 700; }
+
+    /* मुख्य प्रैक्टिस क्षेत्र */
+    .practice-card {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* 1-8 लाइन/वाक्य का छोटा कॉम्पैक्ट बार */
+    .line-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-shrink: 0;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 6px;
+    }
+
+    .line-nums {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex: 1;
+      overflow-x: auto;
+    }
+
+    .line-chip {
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 6px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .line-chip.active {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
+    }
+
+    .hint-mini {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: clamp(0.75rem, 2.6vw, 0.88rem);
+      color: #bae6fd;
+      flex-shrink: 0;
+      padding: 0 2px;
+    }
+
+    /* प्रैक्टिस टेक्स्ट बॉक्स */
+    .text-viewport {
+      flex: 1.15 1 auto;
+      min-height: 84px;
+      overflow-y: auto;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      line-height: 1.75;
+      font-size: clamp(1.25rem, 5vw, 1.65rem);
+      white-space: pre-wrap;
+      word-spacing: 3px;
+      scroll-behavior: smooth;
+    }
+
+    body.mode-hi .text-viewport {
+      font-family: var(--hindi-font);
+      font-size: clamp(1.32rem, 5.2vw, 1.72rem);
+      line-height: 1.85;
+    }
+
+    .text-viewport::-webkit-scrollbar { width: 7px; }
+    .text-viewport::-webkit-scrollbar-thumb {
+      background: #64748b;
+      border-radius: 6px;
+    }
+
+    .word-unit {
+      display: inline;
+    }
+    .word-unit.done-ok { color: #4ade80; }
+    .word-unit.done-err { color: #fca5a5; text-decoration: underline; text-decoration-color: var(--danger); }
+    .word-unit.active-word {
+      background: rgba(56, 189, 248, 0.2);
+      color: #fff;
+      border-radius: 4px;
+    }
+
+    /* टाइपिंग इनपुट बॉक्स */
+    #typingInput {
+      flex: 1 0 74px;
+      min-height: 74px;
+      width: 100%;
+      resize: none;
+      padding: 10px 12px;
+      font-size: clamp(1.25rem, 5vw, 1.6rem);
+      line-height: 1.5;
+    }
+
+    body.mode-hi #typingInput {
+      font-family: var(--hindi-font);
+      font-size: clamp(1.32rem, 5.2vw, 1.68rem);
+    }
+
+    /* वर्चुअल कीबोर्ड */
+    .vkeyboard {
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+    .vkeyboard.open { display: flex; }
+    .vk-row { display: flex; justify-content: center; gap: 3px; }
+    .vk-key {
+      flex: 1 1 0;
+      max-width: 56px;
+      height: 30px;
+      font-size: 0.72rem;
+      border-radius: 5px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .vk-key.space { flex: 4 1 0; max-width: 200px; }
+    .vk-key.target-key {
+      background: rgba(56, 189, 248, 0.35);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* प्रोफाइल / कस्टम ओवरले पैनल */
+    .overlay-panel {
+      display: none;
+      position: fixed;
+      inset: 8px;
+      z-index: 50;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 12px;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+    }
+    .overlay-panel.open { display: flex; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 6px; border-bottom: 1px solid var(--border); text-align: left; }
+
+    /* लैंडस्केप और कम ऊंचाई वाले मोड में टाइपिंग बॉक्स को बिना कटे फिट रखने के लिए */
+    @media (orientation: landscape), (max-height: 620px) {
+      html, body {
+        height: auto;
+        min-height: 100dvh;
+      }
+
+      .app {
+        height: auto;
+        min-height: 100dvh;
+        padding: 4px 8px 14px;
+        gap: 4px;
+      }
+
+      .topbar {
+        padding: 4px 8px;
+        gap: 3px;
+      }
+
+      .top-line-2 select,
+      .small-btn {
+        min-height: 28px;
+        padding: 2px 6px;
+      }
+
+      .stats {
+        gap: 4px;
+      }
+
+      .stat-box {
+        padding: 3px 5px;
+      }
+
+      .practice-card {
+        padding: 6px 8px;
+        gap: 4px;
+      }
+
+      .line-strip {
+        padding: 3px 6px;
+      }
+
+      .line-chip {
+        height: 22px;
+        min-width: 24px;
+      }
+
+      .hint-mini {
+        font-size: 0.76rem;
+      }
+
+      .text-viewport {
+        flex: 0 1 auto;
+        height: clamp(62px, 24dvh, 110px);
+        min-height: 58px;
+        font-size: clamp(1.12rem, 3vw, 1.4rem);
+        line-height: 1.5;
+        padding: 6px 10px;
+      }
+
+      body.mode-hi .text-viewport {
+        font-size: clamp(1.18rem, 3.2vw, 1.45rem);
+        line-height: 1.6;
+      }
+
+      #typingInput {
+        flex: 0 0 auto;
+        height: clamp(64px, 24dvh, 105px);
+        min-height: 62px;
+        font-size: clamp(1.12rem, 3vw, 1.38rem);
+        line-height: 1.4;
+        padding: 6px 10px;
+      }
+
+      body.mode-hi #typingInput {
+        font-size: clamp(1.18rem, 3.2vw, 1.42rem);
+      }
+
+      .vk-key {
+        height: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="mode-hi">
+  <div class="app">
+    <div class="topbar">
+      <div class="top-line-1">
+        <div class="brand">⌨️ टाइपिंग टीचर</div>
+        <div class="mini-badges">
+          <span id="profileBadge" class="mini-badge">👤 Guest</span>
+          <span id="otgBadge" class="mini-badge">📱 Touch</span>
+        </div>
+      </div>
+
+      <div class="top-line-2">
+        <select id="langSelect" aria-label="Language">
+          <option value="hi">हिंदी (InScript Key Map)</option>
+          <option value="en">English</option>
+        </select>
+
+        <select id="lessonSelect" aria-label="Level"></select>
+
+        <button id="toggleProfileBtn" class="small-btn" type="button">👤</button>
+        <button id="toggleVkbBtn" class="small-btn" type="button">⌨️</button>
+        <button id="toggleCustomBtn" class="small-btn" type="button">+</button>
+        <button id="restartBtn" class="small-btn primary" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box"><span class="stat-label" id="lblWpm">WPM:</span><span class="stat-val" id="wpmVal">0</span></div>
+      <div class="stat-box"><span class="stat-label" id="lblAcc">शुद्ध:</span><span class="stat-val" id="accVal">100%</span></div>
+      <div class="stat-box"><span class="stat-label" id="lblTime">समय:</span><span class="stat-val" id="timeVal">0s</span></div>
+      <div class="stat-box"><span class="stat-label" id="lblProg">पूरा:</span><span class="stat-val" id="progVal">0%</span></div>
+    </div>
+
+    <div class="practice-card">
+      <div class="line-strip">
+        <div id="lineChips" class="line-nums"></div>
+        <button id="nextLineBtn" class="small-btn success" type="button">Next →</button>
+      </div>
+
+      <div class="hint-mini">
+        <span id="hintText">हिंदी कीबोर्ड मैप सक्रिय | आगे बढ़ते ही ऑटो-स्क्रॉल</span>
+        <span id="nextWordBadge">शब्द: -</span>
+      </div>
+
+      <div id="textViewport" class="text-viewport" tabindex="-1"></div>
+
+      <textarea
+        id="typingInput"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder="यहाँ हिंदी में टाइप करें..."
+      ></textarea>
+
+      <div id="vkeyboard" class="vkeyboard" aria-label="Virtual Keyboard"></div>
+    </div>
+  </div>
+
+  <!-- प्रोफाइल पैनल -->
+  <div id="profilePanel" class="overlay-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong>👤 प्रोफाइल और प्रोग्रेस</strong>
+      <button id="closeProfileBtn" class="small-btn warn" type="button">बंद करें ✕</button>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <input id="profileNameInput" type="text" placeholder="अपना नाम लिखें..." style="flex:1; padding:8px;" />
+      <button id="saveProfileBtn" class="small-btn success" type="button">Save Name</button>
+      <button id="saveResultBtn" class="small-btn primary" type="button">Save Score</button>
+      <button id="clearHistoryBtn" class="small-btn warn" type="button">Clear</button>
+    </div>
+    <div id="profileSummary" style="font-size:0.85rem; color:#cbd5e1;"></div>
+    <div style="overflow-y:auto; flex:1;">
+      <table>
+        <thead><tr><th>लेवल / लाइन</th><th>WPM</th><th>Acc</th><th>Time</th><th>Date</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- कस्टम टेक्स्ट पैनल -->
+  <div id="customBox" class="overlay-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong>+ अपना टेक्स्ट जोड़ें</strong>
+      <button id="closeCustomBtn" class="small-btn warn" type="button">बंद करें ✕</button>
+    </div>
+    <input id="customTitle" type="text" placeholder="लेसन का नाम..." style="padding:8px;" />
+    <textarea id="customTextInput" rows="5" placeholder="यहाँ अपना टेक्स्ट या पैराग्राफ पेस्ट करें..." style="padding:8px;"></textarea>
+    <button id="saveCustomBtn" class="small-btn success" type="button">Save & Start</button>
+  </div>
+
+  <script>
+    const LESSONS = {
+      hi: [
+        {
+          title: "लेवल 1: होम रो (8 अलग लाइन)",
+          items: [
+            "क ख ग घ च छ ज झ",
+            "ट ठ ड ढ त थ द ध",
+            "प फ ब भ य र ल व",
+            "स ह क ख ग घ च छ",
+            "कक खख गग घघ चच छछ",
+            "जज झझ टट ठठ डड ढढ",
+            "तत थथ दद धध पप फफ",
+            "बब भभ यय रर लल वव सस हह"
+          ]
+        },
+        {
+          title: "लेवल 2: शब्द (8 अलग लाइन)",
+          items: [
+            "कमल कलम घर चल फल जल",
+            "मन तन धन सरल नहर शहर",
+            "मगर डगर पल हल बल कल",
+            "कमल घर चल और कलम से लिख",
+            "मन लगाकर साफ अभ्यास कर",
+            "नहर किनारे सुंदर शहर बसा है",
+            "स्वच्छ जल जीवन का आधार है",
+            "हर दिन शांत मन से टाइपिंग कर"
+          ]
+        },
+        {
+          title: "लेवल 3: वाक्य (8 अलग वाक्य)",
+          items: [
+            "भारत हमारा देश है।",
+            "हमें अपने देश और संस्कृति पर गर्व है।",
+            "शिक्षा और परिश्रम से जीवन में नई दिशा मिलती है।",
+            "सुबह नियमित अभ्यास करना बहुत लाभदायक होता है।",
+            "सही बैठने की मुद्रा और हल्का हाथ गति बढ़ाता है।",
+            "गलतियों को सुधारते हुए आगे बढ़ना ही सच्चा अभ्यास है।",
+            "हर वाक्य को पूरा करने के बाद पूर्ण विराम का ध्यान रखें।",
+            "निरंतर प्रयास से कठिन अभ्यास भी सरल लगने लगते हैं।"
+          ]
+        },
+        {
+          title: "लेवल 4: परीक्षा वाक्य (8 अलग वाक्य)",
+          items: [
+            "प्रतियोगी परीक्षाओं में शुद्धता और गति दोनों का महत्व है।",
+            "टाइपिंग करते समय स्क्रीन पर नजर रखें और तनाव न लें।",
+            "लंबे मैटर में धैर्य बनाए रखना सबसे महत्वपूर्ण गुण है।",
+            "प्रत्येक शब्द की वर्तनी और स्पेस पर पूरा ध्यान दें।",
+            "प्रतिदिन तीस मिनट का अभ्यास आपकी स्पीड बढ़ाता है।",
+            "आत्मविश्वास और निरंतरता से लक्ष्य अवश्य प्राप्त होता है।",
+            "तेज गति के लिए शुद्धता पहली शर्त है।",
+            "हर शब्द को स्पष्ट और सही रूप में टाइप करें।"
+          ]
+        },
+        {
+          title: "लेवल 5: तेज गति वाक्य (8 अलग वाक्य)",
+          items: [
+            "समय सबसे मूल्यवान संसाधन है, जो बीत जाए तो लौटता नहीं।",
+            "जो व्यक्ति समय का सम्मान करता है, समय उसका साथ देता है।",
+            "डिजिटल युग में कंप्यूटर और टाइपिंग कौशल हर क्षेत्र में उपयोगी हैं।",
+            "दफ्तर के काम से लेकर ऑनलाइन कार्यों तक तेज टाइपिंग समय बचाती है।",
+            "अभ्यास के दौरान हाथ और कलाई को आरामदायक स्थिति में रखें।",
+            "गलत अक्षर दब जाए तो घबराएं नहीं, शांत मन से आगे बढ़ें।",
+            "लगातार अभ्यास से उंगलियों की तालमेल क्षमता मजबूत होती है।",
+            "नियमित अभ्यास से आप कुशल टाइपिस्ट बन सकते हैं।"
+          ]
+        },
+        {
+          title: "लेवल 6: 8 अलग लंबे गद्यांश",
+          items: [
+            "टाइपिंग की गति बढ़ाने के लिए परीक्षा या अभ्यास के दौरान जल्दबाजी करने के बजाय नियमितता और शुद्धता पर ध्यान देना सबसे आवश्यक है। जब आप हर दिन शांत मन और सही मुद्रा में अभ्यास करते हैं, तो उंगलियां अपने आप सही कुंजियों को पहचानने लगती हैं और आपकी वास्तविक टाइपिंग स्पीड तेजी से बढ़ने लगती है।",
+            "लंबा गद्यांश टाइप करते समय पूरा मैटर एक साथ देखकर घबराना या हड़बड़ाना नहीं चाहिए। जिस पंक्ति या हिस्से पर आप टाइप कर रहे हैं, उसी पर ध्यान केंद्रित रखें और शब्दों के बीच एक समान लय बनाए रखें। एकाग्रता के साथ किया गया अभ्यास लंबे समय तक बिना थके काम करने की क्षमता विकसित करता है।",
+            "अधिकतर नए सीखने वाले अभ्यर्थी पहले ही दिन से तेज टाइपिंग करने की कोशिश करते हैं, जिससे वर्तनी और मात्रा की गलतियां बढ़ जाती हैं। यदि आप सही अक्षर, सही मात्रा और सही स्पेस के साथ अभ्यास करते हैं, तो गति अपने आप संतुलित और तेज होती जाती है।",
+            "आज के डिजिटल प्रशासन और कार्यालयीन कार्यों में तेज और सटीक टाइपिंग एक अत्यंत उपयोगी कौशल बन चुकी है। चाहे आवेदन पत्र तैयार करना हो, रिकॉर्ड दर्ज करना हो या रिपोर्ट बनानी हो, शुद्ध टाइपिंग से समय और श्रम दोनों की बड़ी बचत होती है।",
+            "टाइपिंग परीक्षा के दौरान चलती हुई घड़ी को बार-बार देखते रहने से कई बार उंगलियों का तालमेल बिगड़ने लगता है। बेहतर यही है कि शुरू करने से पहले गहरी सांस लें, मन को शांत रखें और एक समान गति से आगे बढ़ें ताकि त्रुटियां कम हों।",
+            "कुशल टाइपिंग एक सुव्यवस्थित लय की तरह चलती है, जहां हर उंगली अपनी तय कुंजियों को सहजता और संतुलन के साथ दबाती है। यदि किसी एक उंगली पर अधिक दबाव पड़ता है या हाथ कड़े रहते हैं, तो थकान जल्दी आती है और गति रुकती है।",
+            "हर अभ्यास सत्र के बाद यह देखना बहुत उपयोगी होता है कि किन अक्षरों, मात्राओं या शब्दों में सबसे अधिक गलती हुई। उन कमजोर हिस्सों को पहचानकर शांत मन से दोबारा अभ्यास करने से एक्यूरेसी तेजी से सुधरती है।",
+            "किसी भी कौशल में निपुणता अचानक नहीं मिलती, बल्कि वह प्रतिदिन के निरंतर और अनुशासित प्रयासों से बनती है। अपनी प्रोफाइल में स्पीड, शुद्धता और प्रैक्टिस का रिकॉर्ड नियमित रूप से देखते रहें और नए गद्यांशों के साथ अभ्यास जारी रखें।"
+          ]
+        }
+      ],
+      en: [
+        {
+          title: "Level 1: Home Row (8 Lines)",
+          items: [
+            "asdf jkl; asdf jkl;",
+            "fjdk slaa ;als fjdk",
+            "a sad lad; a glad dad;",
+            "ask a lad; ask a dad;",
+            "all fall; all salad;",
+            "fall flask; sad flask;",
+            "dad had a salad; lad had a flask;",
+            "ask all lads; ask all dads;"
+          ]
+        },
+        {
+          title: "Level 2: Home + GH (8 Lines)",
+          items: [
+            "ghgh fjdk slaa ;als",
+            "a glad flag; a half flash;",
+            "a good dash; a small gash;",
+            "lad has a flag; dad has a hall;",
+            "flash a light; dash a mile;",
+            "glad to see a friend today;",
+            "half a glass; full flash;",
+            "ghgh asdf jkl; glad half flash;"
+          ]
+        },
+        {
+          title: "Level 3: Top Row (8 Lines)",
+          items: [
+            "qwerty uiop qwerty uiop",
+            "qwer tyui port tour type wire",
+            "write a true report today;",
+            "type a pure word; quit early;",
+            "rope trip quite pour write pure;",
+            "your true word; our quiet tour;",
+            "true words require quiet focus;",
+            "qwerty uiop type write tour port;"
+          ]
+        },
+        {
