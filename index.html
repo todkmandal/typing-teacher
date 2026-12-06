@@ -16,8 +16,8 @@
       --warn: #f59e0b;
       --danger: #ef4444;
       --border: #334155;
-      --radius: 14px;
-      --hindi-font: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", system-ui, sans-serif;
+      --radius: 12px;
+      --hindi-font: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", sans-serif;
       --eng-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -30,492 +30,372 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100dvh;
+      height: 100dvh;
       background: var(--bg);
       color: var(--text);
-      font-family: var(--hindi-font), var(--eng-font);
-      overflow-x: hidden;
-    }
-
-    body.mode-hi {
-      font-family: var(--hindi-font);
-    }
-
-    body.mode-en {
       font-family: var(--eng-font), var(--hindi-font);
+      overflow: hidden;
     }
 
-    .app {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 10px 12px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .topbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .brand-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: clamp(1.05rem, 4.2vw, 1.3rem);
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .badge {
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-    }
-
-    .badge.otg-on {
-      border-color: rgba(34, 197, 94, 0.55);
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-    }
-
-    .badge.otg-off {
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(56, 189, 248, 0.15);
-      color: #bae6fd;
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      width: 100%;
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      width: 100%;
-    }
-
-    .action-row > button {
-      flex: 1 1 110px;
-    }
-
-    select, button, textarea, input[type="text"] {
-      font-family: inherit;
-      font-size: clamp(0.95rem, 3.8vw, 1.05rem);
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      padding: 9px 11px;
-    }
-
+    body.mode-hi,
     body.mode-hi select,
     body.mode-hi textarea,
     body.mode-hi input[type="text"] {
       font-family: var(--hindi-font);
     }
 
-    select, button {
-      min-height: 44px;
+    .app {
+      width: 100%;
+      max-width: 980px;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: 6px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
     }
 
-    button {
-      cursor: pointer;
+    /* कॉम्पैक्ट टॉप बार */
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .top-line-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: clamp(0.92rem, 3.3vw, 1.08rem);
+      white-space: nowrap;
+    }
+
+    .mini-badges {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mini-badge {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    .mini-badge.otg-on {
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #86efac;
+    }
+
+    .top-line-2 {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    select, button, textarea, input[type="text"] {
+      font-family: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+    }
+
+    .top-line-2 select {
+      flex: 1 1 125px;
+      min-height: 32px;
+      padding: 4px 6px;
+      font-size: clamp(0.78rem, 2.8vw, 0.9rem);
+    }
+
+    .small-btn {
+      min-height: 32px;
+      padding: 4px 8px;
+      font-size: clamp(0.75rem, 2.6vw, 0.85rem);
       font-weight: 600;
-      transition: transform 0.08s ease;
+      cursor: pointer;
     }
 
-    button:active {
-      transform: scale(0.98);
-    }
-
-    button.primary {
+    .small-btn.primary {
       background: var(--accent);
       color: #062033;
       border-color: transparent;
     }
 
-    button.success {
+    .small-btn.success {
       background: var(--accent-2);
       color: #052e16;
       border-color: transparent;
     }
 
-    button.warn {
+    .small-btn.warn {
       background: var(--warn);
       color: #271700;
       border-color: transparent;
     }
 
+    /* पतली स्टैट्स पट्टी */
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .stat-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 6px;
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .stat-val {
-      font-size: clamp(1.05rem, 4.2vw, 1.3rem);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .panel {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-    }
-
-    .panel.open {
+      border-radius: 9px;
+      padding: 4px 6px;
       display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: clamp(0.74rem, 2.5vw, 0.86rem);
     }
 
+    .stat-label { color: var(--muted); }
+    .stat-val { font-weight: 700; }
+
+    /* मुख्य प्रैक्टिस क्षेत्र: टेक्स्ट और इनपुट बॉक्स को बड़ा स्थान */
     .practice-card {
+      flex: 1 1 auto;
+      min-height: 0;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* हर लेवल के 8 अलग-अलग विकल्पों की पट्टी */
-    .item-picker {
+      padding: 8px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      overflow: hidden;
+    }
+
+    /* 1-8 लाइन/वाक्य का छोटा कॉम्पैक्ट बार */
+    .line-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-shrink: 0;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-    }
-
-    .item-picker-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-    }
-
-    .item-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .item-pill {
-      min-height: 38px;
-      padding: 6px 4px;
-      font-size: 0.88rem;
       border-radius: 8px;
+      padding: 4px 6px;
+    }
+
+    .line-nums {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex: 1;
+      overflow-x: auto;
+    }
+
+    .line-chip {
+      min-width: 26px;
+      height: 26px;
+      padding: 0 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 6px;
       background: #1e293b;
       border: 1px solid #475569;
       color: var(--text);
+      cursor: pointer;
     }
 
-    .item-pill.active {
+    .line-chip.active {
       background: var(--accent);
       color: #062033;
       border-color: var(--accent);
-      font-weight: 700;
     }
 
-    .hint-bar {
+    .hint-mini {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      font-size: clamp(0.9rem, 3.5vw, 1rem);
+      font-size: clamp(0.75rem, 2.6vw, 0.88rem);
       color: #bae6fd;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 10px;
-      padding: 9px 11px;
+      flex-shrink: 0;
+      padding: 0 2px;
     }
 
+    /* बड़ा और स्पष्ट प्रैक्टिस टेक्स्ट बॉक्स */
     .text-viewport {
-      height: clamp(110px, 20dvh, 175px);
+      flex: 1.25 1 0;
+      min-height: 92px;
       overflow-y: auto;
-      overflow-x: hidden;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      line-height: 1.85;
-      font-size: clamp(1.15rem, 4.6vw, 1.45rem);
-      word-break: break-word;
+      border-radius: 10px;
+      padding: 10px 12px;
+      line-height: 1.75;
+      font-size: clamp(1.25rem, 5vw, 1.65rem);
+      white-space: pre-wrap;
+      word-spacing: 3px;
       scroll-behavior: smooth;
     }
 
     body.mode-hi .text-viewport {
       font-family: var(--hindi-font);
-      font-size: clamp(1.22rem, 4.8vw, 1.52rem);
+      font-size: clamp(1.32rem, 5.2vw, 1.72rem);
+      line-height: 1.85;
     }
 
-    .text-viewport::-webkit-scrollbar {
-      width: 9px;
-    }
-    .text-viewport::-webkit-scrollbar-track {
-      background: #0f172a;
-      border-radius: 8px;
-    }
+    .text-viewport::-webkit-scrollbar { width: 7px; }
     .text-viewport::-webkit-scrollbar-thumb {
       background: #64748b;
-      border-radius: 8px;
+      border-radius: 6px;
     }
 
-    .char {
-      color: var(--muted);
-      border-radius: 3px;
-      padding: 0 1px;
+    .word-unit {
+      display: inline;
     }
-    .char.correct { color: #4ade80; }
-    .char.wrong { color: #fff; background: var(--danger); }
-    .char.current {
-      background: rgba(56, 189, 248, 0.3);
+    .word-unit.done-ok { color: #4ade80; }
+    .word-unit.done-err { color: #fca5a5; text-decoration: underline; text-decoration-color: var(--danger); }
+    .word-unit.active-word {
+      background: rgba(56, 189, 248, 0.2);
       color: #fff;
-      border-bottom: 2px solid var(--accent);
+      border-radius: 4px;
     }
 
+    /* बड़ा टाइपिंग इनपुट बॉक्स */
     #typingInput {
+      flex: 1 1 0;
+      min-height: 76px;
       width: 100%;
-      min-height: 70px;
-      max-height: 120px;
-      resize: vertical;
-      font-size: clamp(1.12rem, 4.5vw, 1.32rem);
-      line-height: 1.55;
+      resize: none;
       padding: 10px 12px;
+      font-size: clamp(1.25rem, 5vw, 1.6rem);
+      line-height: 1.5;
     }
 
     body.mode-hi #typingInput {
       font-family: var(--hindi-font);
-      font-size: clamp(1.18rem, 4.7vw, 1.38rem);
+      font-size: clamp(1.32rem, 5.2vw, 1.68rem);
     }
 
+    /* वर्चुअल कीबोर्ड (छोटा और कॉम्पैक्ट) */
     .vkeyboard {
       display: none;
       flex-direction: column;
-      gap: 5px;
+      gap: 3px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 6px;
-      user-select: none;
+      border-radius: 9px;
+      padding: 5px;
+      flex-shrink: 0;
     }
-    .vkeyboard.open {
-      display: flex;
-    }
-    .vk-row {
-      display: flex;
-      justify-content: center;
-      gap: 4px;
-    }
+    .vkeyboard.open { display: flex; }
+    .vk-row { display: flex; justify-content: center; gap: 3px; }
     .vk-key {
-      min-width: 0;
       flex: 1 1 0;
-      max-width: 58px;
-      height: 38px;
-      padding: 0 3px;
-      font-size: clamp(0.78rem, 2.9vw, 0.95rem);
-      border-radius: 7px;
+      max-width: 56px;
+      height: 30px;
+      font-size: 0.72rem;
+      border-radius: 5px;
       background: #1e293b;
       border: 1px solid #475569;
       color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
+      cursor: pointer;
     }
-    .vk-key.space {
-      flex: 4.5 1 0;
-      max-width: 240px;
-    }
+    .vk-key.space { flex: 4 1 0; max-width: 200px; }
     .vk-key.target-key {
-      background: rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.35);
       border-color: var(--accent);
       color: #fff;
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-    .vk-key.pressed {
-      background: var(--accent-2);
-      color: #052e16;
-      border-color: var(--accent-2);
     }
 
-    .history-table-wrap {
-      max-height: 220px;
+    /* प्रोफाइल / कस्टम ओवरले पैनल */
+    .overlay-panel {
+      display: none;
+      position: fixed;
+      inset: 8px;
+      z-index: 50;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 12px;
+      flex-direction: column;
+      gap: 8px;
       overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-    th, td {
-      padding: 8px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      background: var(--card-2);
-      position: sticky;
-      top: 0;
-    }
+    .overlay-panel.open { display: flex; }
 
-    /* लैंडस्केप मोड में साफ फिटिंग */
-    @media (orientation: landscape) and (max-height: 540px) {
-      .app { padding: 6px 10px 14px; gap: 6px; }
-      .controls { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-      .item-pills { grid-template-columns: repeat(8, 1fr); }
-      .text-viewport { height: 24dvh; font-size: clamp(1.05rem, 2.6vw, 1.25rem); line-height: 1.55; }
-      #typingInput { min-height: 46px; padding: 7px 10px; }
-      .vk-key { height: 30px; min-height: 30px; font-size: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 6px; border-bottom: 1px solid var(--border); text-align: left; }
+
+    /* लैंडस्केप मोड में एक स्क्रीन फिट */
+    @media (orientation: landscape) and (max-height: 520px) {
+      .app { padding: 4px 8px; gap: 4px; }
+      .topbar { padding: 4px 8px; gap: 3px; }
+      .text-viewport { font-size: clamp(1.15rem, 3.2vw, 1.45rem); line-height: 1.55; min-height: 64px; }
+      #typingInput { font-size: clamp(1.15rem, 3.2vw, 1.4rem); min-height: 52px; padding: 6px 10px; }
+      .vk-key { height: 24px; }
     }
   </style>
 </head>
 <body class="mode-hi">
   <div class="app">
     <div class="topbar">
-      <div class="brand-row">
-        <div class="brand">⌨️ टाइपिंग टीचर (Typing Teacher)</div>
-        <div class="badges">
-          <span id="profileBadge" class="badge">👤 Guest</span>
-          <span id="otgBadge" class="badge otg-off">📱 Touch / Screen</span>
+      <div class="top-line-1">
+        <div class="brand">⌨️ टाइपिंग टीचर</div>
+        <div class="mini-badges">
+          <span id="profileBadge" class="mini-badge">👤 Guest</span>
+          <span id="otgBadge" class="mini-badge">📱 Touch</span>
         </div>
       </div>
 
-      <div class="controls">
+      <div class="top-line-2">
         <select id="langSelect" aria-label="Language">
-          <option value="hi">हिंदी Mode (Devanagari)</option>
-          <option value="en">English Mode</option>
+          <option value="hi">हिंदी (InScript Key Map)</option>
+          <option value="en">English</option>
         </select>
 
         <select id="lessonSelect" aria-label="Level"></select>
-      </div>
 
-      <div class="action-row">
-        <button id="toggleHindiConvertBtn" class="success" type="button">🔤 Hindi Auto-Map: ON</button>
-        <button id="toggleProfileBtn" type="button">👤 Profile</button>
-        <button id="toggleVkbBtn" type="button">⌨️ Keys</button>
-        <button id="toggleCustomBtn" type="button">+ Custom</button>
-        <button id="restartBtn" class="primary" type="button">Restart</button>
-      </div>
-    </div>
-
-    <div id="profilePanel" class="panel">
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-        <input id="profileNameInput" type="text" placeholder="अपना नाम लिखें (प्रोफाइल बनाने के लिए)..." style="flex:1 1 200px;" />
-        <button id="saveProfileBtn" class="success" type="button">Save Profile</button>
-        <button id="saveResultBtn" class="primary" type="button">Save Progress</button>
-        <button id="clearHistoryBtn" class="warn" type="button">Clear History</button>
-      </div>
-
-      <div id="profileSummary" style="font-size:0.9rem; color:#cbd5e1;"></div>
-
-      <div class="history-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Level & Option</th>
-              <th>WPM</th>
-              <th>Acc</th>
-              <th>Time</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody id="historyBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="customBox" class="panel">
-      <input id="customTitle" type="text" placeholder="लेसन का नाम लिखें..." />
-      <textarea id="customTextInput" rows="3" placeholder="यहाँ अपना टेक्स्ट या पैराग्राफ पेस्ट करें..."></textarea>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button id="saveCustomBtn" class="success" type="button">Save & Start</button>
+        <button id="toggleProfileBtn" class="small-btn" type="button">👤</button>
+        <button id="toggleVkbBtn" class="small-btn" type="button">⌨️</button>
+        <button id="toggleCustomBtn" class="small-btn" type="button">+</button>
+        <button id="restartBtn" class="small-btn primary" type="button">Reset</button>
       </div>
     </div>
 
     <div class="stats">
-      <div class="stat-box">
-        <div class="stat-label" id="lblWpm">स्पीड</div>
-        <div class="stat-val" id="wpmVal">0</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label" id="lblAcc">शुद्धता</div>
-        <div class="stat-val" id="accVal">100%</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label" id="lblTime">समय</div>
-        <div class="stat-val" id="timeVal">0s</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label" id="lblProg">प्रगति</div>
-        <div class="stat-val" id="progVal">0%</div>
-      </div>
+      <div class="stat-box"><span class="stat-label" id="lblWpm">WPM:</span><span class="stat-val" id="wpmVal">0</span></div>
+      <div class="stat-box"><span class="stat-label" id="lblAcc">शुद्ध:</span><span class="stat-val" id="accVal">100%</span></div>
+      <div class="stat-box"><span class="stat-label" id="lblTime">समय:</span><span class="stat-val" id="timeVal">0s</span></div>
+      <div class="stat-box"><span class="stat-label" id="lblProg">पूरा:</span><span class="stat-val" id="progVal">0%</span></div>
     </div>
 
     <div class="practice-card">
-      <!-- हर लेवल के 8 अलग-अलग विकल्प (1 से 8 तक) -->
-      <div class="item-picker">
-        <div class="item-picker-top">
-          <span id="pickerHeading">इस लेवल के 8 अलग-अलग विकल्प (एक-एक करके प्रैक्टिस करें):</span>
-          <button id="nextItemBtn" class="primary" type="button" style="min-height:34px; padding:4px 10px; font-size:0.84rem;">Next (1–8) →</button>
-        </div>
-        <div id="itemPills" class="item-pills"></div>
+      <div class="line-strip">
+        <div id="lineChips" class="line-nums"></div>
+        <button id="nextLineBtn" class="small-btn success" type="button">Next →</button>
       </div>
 
-      <div class="hint-bar">
-        <span id="hintText">हिंदी मोड: हिंदी फ़ॉन्ट सक्रिय है। हाइलाइट किए गए अक्षर टाइप करें।</span>
-        <span id="nextKeyBadge">Next: -</span>
+      <div class="hint-mini">
+        <span id="hintText">हिंदी कीबोर्ड मैप सक्रिय | आगे बढ़ते ही ऑटो-स्क्रॉल</span>
+        <span id="nextWordBadge">शब्द: -</span>
       </div>
 
       <div id="textViewport" class="text-viewport" tabindex="-1"></div>
@@ -526,19 +406,50 @@
         autocorrect="off"
         autocapitalize="off"
         spellcheck="false"
-        placeholder="यहाँ टाइप करना शुरू करें..."
+        placeholder="यहाँ हिंदी में टाइप करें..."
       ></textarea>
 
       <div id="vkeyboard" class="vkeyboard" aria-label="Virtual Keyboard"></div>
     </div>
   </div>
 
+  <!-- प्रोफाइल पैनल -->
+  <div id="profilePanel" class="overlay-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong>👤 प्रोफाइल और प्रोग्रेस</strong>
+      <button id="closeProfileBtn" class="small-btn warn" type="button">बंद करें ✕</button>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <input id="profileNameInput" type="text" placeholder="अपना नाम लिखें..." style="flex:1; padding:8px;" />
+      <button id="saveProfileBtn" class="small-btn success" type="button">Save Name</button>
+      <button id="saveResultBtn" class="small-btn primary" type="button">Save Score</button>
+      <button id="clearHistoryBtn" class="small-btn warn" type="button">Clear</button>
+    </div>
+    <div id="profileSummary" style="font-size:0.85rem; color:#cbd5e1;"></div>
+    <div style="overflow-y:auto; flex:1;">
+      <table>
+        <thead><tr><th>लेवल / लाइन</th><th>WPM</th><th>Acc</th><th>Time</th><th>Date</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- कस्टम टेक्स्ट पैनल -->
+  <div id="customBox" class="overlay-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong>+ अपना टेक्स्ट जोड़ें</strong>
+      <button id="closeCustomBtn" class="small-btn warn" type="button">बंद करें ✕</button>
+    </div>
+    <input id="customTitle" type="text" placeholder="लेसन का नाम..." style="padding:8px;" />
+    <textarea id="customTextInput" rows="5" placeholder="यहाँ अपना टेक्स्ट या पैराग्राफ पेस्ट करें..." style="padding:8px;"></textarea>
+    <button id="saveCustomBtn" class="small-btn success" type="button">Save & Start</button>
+  </div>
+
   <script>
-    // प्रत्येक लेवल में ठीक 8 अलग-अलग लाइन/वाक्य/गद्यांश (अलग-अलग प्रैक्टिस के लिए)
     const LESSONS = {
       hi: [
         {
-          title: "लेवल 1: होम रो अभ्यास (8 अलग लाइन)",
+          title: "लेवल 1: होम रो (8 अलग लाइन)",
           items: [
             "क ख ग घ च छ ज झ",
             "ट ठ ड ढ त थ द ध",
@@ -551,7 +462,7 @@
           ]
         },
         {
-          title: "लेवल 2: शब्द अभ्यास (8 अलग लाइन)",
+          title: "लेवल 2: शब्द (8 अलग लाइन)",
           items: [
             "कमल कलम घर चल फल जल",
             "मन तन धन सरल नहर शहर",
@@ -564,7 +475,7 @@
           ]
         },
         {
-          title: "लेवल 3: मात्रा अभ्यास (8 अलग वाक्य)",
+          title: "लेवल 3: वाक्य (8 अलग वाक्य)",
           items: [
             "भारत हमारा देश है।",
             "हमें अपने देश और संस्कृति पर गर्व है।",
@@ -577,7 +488,7 @@
           ]
         },
         {
-          title: "लेवल 4: परीक्षा वाक्य अभ्यास (8 अलग वाक्य)",
+          title: "लेवल 4: परीक्षा वाक्य (8 अलग वाक्य)",
           items: [
             "प्रतियोगी परीक्षाओं में शुद्धता और गति दोनों का महत्व है।",
             "टाइपिंग करते समय स्क्रीन पर नजर रखें और तनाव न लें।",
@@ -603,7 +514,7 @@
           ]
         },
         {
-          title: "लेवल 6: फाइनल — 8 अलग-अलग लंबे गद्यांश",
+          title: "लेवल 6: 8 अलग लंबे गद्यांश",
           items: [
             "टाइपिंग की गति बढ़ाने के लिए परीक्षा या अभ्यास के दौरान जल्दबाजी करने के बजाय नियमितता और शुद्धता पर ध्यान देना सबसे आवश्यक है। जब आप हर दिन शांत मन और सही मुद्रा में अभ्यास करते हैं, तो उंगलियां अपने आप सही कुंजियों को पहचानने लगती हैं और आपकी वास्तविक टाइपिंग स्पीड तेजी से बढ़ने लगती है।",
             "लंबा गद्यांश टाइप करते समय पूरा मैटर एक साथ देखकर घबराना या हड़बड़ाना नहीं चाहिए। जिस पंक्ति या हिस्से पर आप टाइप कर रहे हैं, उसी पर ध्यान केंद्रित रखें और शब्दों के बीच एक समान लय बनाए रखें। एकाग्रता के साथ किया गया अभ्यास लंबे समय तक बिना थके काम करने की क्षमता विकसित करता है।",
@@ -618,7 +529,7 @@
       ],
       en: [
         {
-          title: "Level 1: Home Row Drills (8 Separate Lines)",
+          title: "Level 1: Home Row (8 Lines)",
           items: [
             "asdf jkl; asdf jkl;",
             "fjdk slaa ;als fjdk",
@@ -631,7 +542,7 @@
           ]
         },
         {
-          title: "Level 2: Home Row + GH (8 Separate Lines)",
+          title: "Level 2: Home + GH (8 Lines)",
           items: [
             "ghgh fjdk slaa ;als",
             "a glad flag; a half flash;",
@@ -644,7 +555,7 @@
           ]
         },
         {
-          title: "Level 3: Top Row Drills (8 Separate Lines)",
+          title: "Level 3: Top Row (8 Lines)",
           items: [
             "qwerty uiop qwerty uiop",
             "qwer tyui port tour type wire",
@@ -657,7 +568,7 @@
           ]
         },
         {
-          title: "Level 4: Bottom Row Drills (8 Separate Lines)",
+          title: "Level 4: Bottom Row (8 Lines)",
           items: [
             "zxcv bnm,. zxcv bnm,.",
             "zoom vox can ban man van mix",
@@ -670,7 +581,7 @@
           ]
         },
         {
-          title: "Level 5: Speed & Accuracy Sentences (8 Separate)",
+          title: "Level 5: Sentences (8 Lines)",
           items: [
             "red red red run urn rule true sure",
             "user read dear fear near here clear",
@@ -683,7 +594,7 @@
           ]
         },
         {
-          title: "Level 6: Final — 8 Separate Long Passages",
+          title: "Level 6: 8 Long Passages",
           items: [
             "Building strong typing speed does not happen by rushing blindly through keys during a timed test. True improvement starts when you keep your posture upright, relax your shoulders, and place your fingers gently on the home row keys so your brain builds dependable muscle memory for every letter and space.",
             "A short, focused typing session every single day is far more effective than a long practice session once in a while. When you practice consistently, your eyes stay locked on the screen text instead of drifting down to check your hands on the keyboard during exams and office work.",
@@ -698,78 +609,49 @@
       ]
     };
 
-    const UI_TEXT = {
-      hi: {
-        wpm: "स्पीड (WPM)",
-        acc: "शुद्धता",
-        time: "समय",
-        prog: "प्रगति",
-        pickerHeading: "इस लेवल के 8 अलग-अलग विकल्प (एक-एक करके प्रैक्टिस करें):",
-        hint: "हिंदी मोड: हिंदी फ़ॉन्ट सक्रिय है। हाइलाइट किए गए अक्षर टाइप करें।",
-        placeholder: "यहाँ हिंदी में टाइप करना शुरू करें..."
-      },
-      en: {
-        wpm: "WPM",
-        acc: "Accuracy",
-        time: "Time",
-        prog: "Progress",
-        pickerHeading: "8 Separate Items in This Level (Practice One by One):",
-        hint: "English Mode: Type the highlighted characters smoothly.",
-        placeholder: "Start typing here (Mobile or OTG Keyboard)..."
-      }
+    // हिंदी मानक कीबोर्ड मैपिंग (InScript लेआउट के अनुसार पूरी कुंजियाँ)
+    const HINDI_NORMAL_MAP = {
+      "q": "ौ", "w": "ै", "e": "ा", "r": "ी", "t": "ू",
+      "y": "ब", "u": "ह", "i": "ग", "o": "द", "p": "ज",
+      "[": "ड", "]": "़",
+      "a": "ो", "s": "े", "d": "क", "f": "ि", "g": "प",
+      "h": "र", "j": "त", "k": "ख", "l": "ल", ";": "स", "'": "य",
+      "z": "्", "x": "ं", "c": "म", "v": "न", "b": "व",
+      "n": "ल", "m": "स", ",": ",", ".": "।", "/": "य"
     };
 
-    // सरल व सटीक Hinglish -> Hindi Devanagari मैपिंग (जब डिवाइस में हिंदी कीबोर्ड ऑन न हो)
-    const HINGLISH_MAP = [
-      ["ksh", "क्ष"], ["gya", "ज्ञ"], ["tra", "त्र"], ["shri", "श्री"], ["shr", "श्र"],
-      ["chh", "छ"], ["kh", "ख"], ["gh", "घ"], ["ch", "च"], ["jh", "झ"],
-      ["th", "थ"], ["dh", "ध"], ["ph", "फ"], ["bh", "भ"], ["sh", "श"],
-      ["aa", "आ"], ["ee", "ई"], ["ii", "ई"], ["oo", "ऊ"], ["uu", "ऊ"],
-      ["ai", "ऐ"], ["au", "औ"], ["ri", "ऋ"],
-      ["a", "अ"], ["i", "इ"], ["u", "उ"], ["e", "ए"], ["o", "ओ"],
-      ["k", "क"], ["g", "ग"], ["c", "क"], ["j", "ज"], ["z", "ज़"],
-      ["t", "त"], ["d", "द"], ["n", "न"], ["p", "प"], ["f", "फ़"],
-      ["b", "ब"], ["m", "म"], ["y", "य"], ["r", "र"], ["l", "ल"],
-      ["v", "व"], ["w", "व"], ["s", "स"], ["h", "ह"], ["q", "क"], ["x", "क्स"]
-    ];
+    const HINDI_SHIFT_MAP = {
+      "Q": "औ", "W": "ऐ", "E": "आ", "R": "ई", "T": "ऊ",
+      "Y": "भ", "U": "ङ", "I": "घ", "O": "ध", "P": "झ",
+      "{": "ढ", "}": "ञ",
+      "A": "ओ", "S": "ए", "D": "ख", "F": "इ", "G": "फ",
+      "H": "ऱ", "J": "थ", "K": "क्ष", "L": "ळ", ":": "ष", "\"": "य",
+      "Z": "अ", "X": "ँ", "C": "ण", "V": "न", "B": "व",
+      "N": "ज्ञ", "M": "श", "<": "क्ष", ">": "श्र", "?": "?"
+    };
 
-    function romanToHindi(text) {
+    function mapCharToHindi(ch) {
+      if (HINDI_SHIFT_MAP[ch] !== undefined) return HINDI_SHIFT_MAP[ch];
+      if (HINDI_NORMAL_MAP[ch] !== undefined) return HINDI_NORMAL_MAP[ch];
+      return ch;
+    }
+
+    function mapStringToHindi(str) {
       let out = "";
-      let i = 0;
-      const lower = text.toLowerCase();
-      while (i < text.length) {
-        const ch = text[i];
-        if (!/[a-zA-Z]/.test(ch)) {
-          out += ch;
-          i++;
-          continue;
-        }
-        let matched = false;
-        for (const [pat, dev] of HINGLISH_MAP) {
-          if (lower.startsWith(pat, i)) {
-            out += dev;
-            i += pat.length;
-            matched = true;
-            break;
-          }
-        }
-        if (!matched) {
-          out += ch;
-          i++;
-        }
+      for (const ch of str) {
+        out += mapCharToHindi(ch);
       }
       return out;
     }
 
     const VKB_ROWS = [
-      ["1","2","3","4","5","6","7","8","9","0","-","="],
-      ["q","w","e","r","t","y","u","i","o","p","[","]"],
-      ["a","s","d","f","g","h","j","k","l",";","'"],
-      ["z","x","c","v","b","n","m",",",".","/"],
+      ["q","w","e","r","t","y","u","i","o","p"],
+      ["a","s","d","f","g","h","j","k","l",";"],
+      ["z","x","c","v","b","n","m",",","."],
       ["Space"]
     ];
 
-    const STORAGE_KEY = "typing_teacher_profile_v2";
+    const STORAGE_KEY = "typing_teacher_profile_v4";
     let profileData = { name: "Guest", history: [] };
     let customLessons = [];
     let currentIndex = 0;
@@ -778,15 +660,14 @@
     let timerId = null;
     let totalKeystrokes = 0;
     let wrongKeystrokes = 0;
-    let hindiAutoMap = true;
 
     const langSelect = document.getElementById("langSelect");
     const lessonSelect = document.getElementById("lessonSelect");
-    const itemPills = document.getElementById("itemPills");
+    const lineChips = document.getElementById("lineChips");
     const textViewport = document.getElementById("textViewport");
     const typingInput = document.getElementById("typingInput");
     const hintText = document.getElementById("hintText");
-    const nextKeyBadge = document.getElementById("nextKeyBadge");
+    const nextWordBadge = document.getElementById("nextWordBadge");
     const wpmVal = document.getElementById("wpmVal");
     const accVal = document.getElementById("accVal");
     const timeVal = document.getElementById("timeVal");
@@ -794,7 +675,6 @@
     const otgBadge = document.getElementById("otgBadge");
     const profileBadge = document.getElementById("profileBadge");
     const vkeyboard = document.getElementById("vkeyboard");
-    const toggleHindiConvertBtn = document.getElementById("toggleHindiConvertBtn");
 
     function loadProfile() {
       try {
@@ -822,48 +702,41 @@
     function renderProfileUI() {
       profileBadge.textContent = "👤 " + profileData.name;
       document.getElementById("profileNameInput").value = profileData.name === "Guest" ? "" : profileData.name;
-
       const count = profileData.history.length;
-      const avgWpm = count
-        ? Math.round(profileData.history.reduce((s, r) => s + (r.wpm || 0), 0) / count)
-        : 0;
-      const avgAcc = count
-        ? Math.round(profileData.history.reduce((s, r) => s + (r.acc || 0), 0) / count)
-        : 100;
-
+      const avgWpm = count ? Math.round(profileData.history.reduce((s, r) => s + (r.wpm || 0), 0) / count) : 0;
+      const avgAcc = count ? Math.round(profileData.history.reduce((s, r) => s + (r.acc || 0), 0) / count) : 100;
       document.getElementById("profileSummary").textContent =
-        `प्रोफाइल: ${profileData.name} | कुल प्रैक्टिस: ${count} | औसत स्पीड: ${avgWpm} WPM | औसत शुद्धता: ${avgAcc}%`;
+        `प्रोफाइल: ${profileData.name} | अभ्यास: ${count} | औसत: ${avgWpm} WPM | शुद्धता: ${avgAcc}%`;
 
       const tbody = document.getElementById("historyBody");
       tbody.innerHTML = "";
-      profileData.history.slice().reverse().forEach(row => {
+      profileData.history.slice().reverse().forEach(r => {
         const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${row.lesson}</td><td>${row.wpm}</td><td>${row.acc}%</td><td>${row.time}s</td><td>${row.date}</td>`;
+        tr.innerHTML = `<td>${r.lesson}</td><td>${r.wpm}</td><td>${r.acc}%</td><td>${r.time}s</td><td>${r.date}</td>`;
         tbody.appendChild(tr);
       });
     }
 
-    function setOtgConnected(connected) {
-      if (connected) {
-        otgBadge.textContent = "⌨️ OTG Keyboard Connected";
-        otgBadge.className = "badge otg-on";
-      } else {
-        otgBadge.textContent = "📱 Touch / Screen";
-        otgBadge.className = "badge otg-off";
-      }
-    }
-
     window.addEventListener("keydown", (e) => {
       if (e.isTrusted && document.activeElement === typingInput) {
-        if ((e.key && e.key.length === 1) || ["Enter", "Backspace", " "].includes(e.key)) {
-          setOtgConnected(true);
-        }
+        otgBadge.textContent = "⌨️ OTG";
+        otgBadge.className = "mini-badge otg-on";
       }
-      highlightVirtualKey(e.key === " " ? "Space" : (e.key || "").toLowerCase(), true);
+      const k = (e.key === " " ? "space" : (e.key || "").toLowerCase());
+      const mapped = langSelect.value === "hi" ? mapCharToHindi(e.key || "") : k;
+      vkeyboard.querySelectorAll(".vk-key").forEach(el => {
+        if (el.dataset.key === k || el.dataset.hi === mapped) {
+          el.style.background = "#22c55e";
+          el.style.color = "#052e16";
+        }
+      });
     });
 
-    window.addEventListener("keyup", (e) => {
-      highlightVirtualKey(e.key === " " ? "Space" : (e.key || "").toLowerCase(), false);
+    window.addEventListener("keyup", () => {
+      vkeyboard.querySelectorAll(".vk-key").forEach(el => {
+        el.style.background = "";
+        el.style.color = "";
+      });
     });
 
     function buildVirtualKeyboard() {
@@ -876,10 +749,13 @@
           btn.type = "button";
           btn.className = "vk-key" + (k === "Space" ? " space" : "");
           btn.dataset.key = k.toLowerCase();
-          btn.textContent = k;
+          const hiChar = HINDI_NORMAL_MAP[k] || "";
+          btn.dataset.hi = hiChar;
+          btn.textContent = k === "Space" ? "Space" : (langSelect.value === "hi" && hiChar ? `${k}:${hiChar}` : k);
           btn.addEventListener("click", () => {
             typingInput.focus();
-            typingInput.value += (k === "Space" ? " " : k);
+            const addChar = k === "Space" ? " " : (langSelect.value === "hi" ? mapCharToHindi(k) : k);
+            typingInput.value += addChar;
             typingInput.dispatchEvent(new Event("input"));
           });
           rowDiv.appendChild(btn);
@@ -888,17 +764,20 @@
       });
     }
 
-    function highlightVirtualKey(keyLower, isPressed) {
-      const el = vkeyboard.querySelector(`.vk-key[data-key="${CSS.escape(keyLower)}"]`);
-      if (el) el.classList.toggle("pressed", isPressed);
-    }
-
-    function updateTargetVirtualKey(nextChar) {
-      vkeyboard.querySelectorAll(".vk-key.target-key").forEach(k => k.classList.remove("target-key"));
-      if (!nextChar) return;
-      const mapped = nextChar === " " ? "space" : nextChar.toLowerCase();
-      const el = vkeyboard.querySelector(`.vk-key[data-key="${CSS.escape(mapped)}"]`);
-      if (el) el.classList.add("target-key");
+    function updateTargetKeyboardHint(targetWord) {
+      vkeyboard.querySelectorAll(".vk-key.target-key").forEach(el => el.classList.remove("target-key"));
+      if (!targetWord) return;
+      const firstCh = targetWord[0];
+      if (langSelect.value === "hi") {
+        const matchedBtn = Array.from(vkeyboard.querySelectorAll(".vk-key")).find(
+          el => el.dataset.hi === firstCh || HINDI_SHIFT_MAP[el.dataset.key?.toUpperCase()] === firstCh
+        );
+        if (matchedBtn) matchedBtn.classList.add("target-key");
+      } else {
+        const mapped = firstCh === " " ? "space" : firstCh.toLowerCase();
+        const el = vkeyboard.querySelector(`.vk-key[data-key="${CSS.escape(mapped)}"]`);
+        if (el) el.classList.add("target-key");
+      }
     }
 
     function getAllLessons(lang) {
@@ -910,26 +789,23 @@
       const list = getAllLessons(lang);
       const selected = list[lessonSelect.value] || list[0];
       if (!selected) return [];
-      if (Array.isArray(selected.items)) return selected.items;
-      if (Array.isArray(selected.lines)) return selected.lines;
-      if (selected.text) return [selected.text];
-      return [];
+      return Array.isArray(selected.items) ? selected.items : [selected.text || ""];
     }
 
-    function renderItemPills() {
+    function renderLineChips() {
       const items = getCurrentItems();
-      itemPills.innerHTML = "";
+      lineChips.innerHTML = "";
       items.forEach((_, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "item-pill" + (idx === currentIndex ? " active" : "");
-        btn.textContent = `#${idx + 1}`;
-        btn.addEventListener("click", () => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "line-chip" + (idx === currentIndex ? " active" : "");
+        b.textContent = String(idx + 1);
+        b.addEventListener("click", () => {
           currentIndex = idx;
-          renderItemPills();
+          renderLineChips();
           resetSession();
         });
-        itemPills.appendChild(btn);
+        lineChips.appendChild(b);
       });
     }
 
@@ -944,53 +820,48 @@
         lessonSelect.appendChild(opt);
       });
       currentIndex = 0;
-      renderItemPills();
+      renderLineChips();
     }
 
     function applyLanguageUI() {
       const lang = langSelect.value;
-      const ui = UI_TEXT[lang];
       document.body.classList.toggle("mode-hi", lang === "hi");
       document.body.classList.toggle("mode-en", lang === "en");
-      typingInput.lang = lang === "hi" ? "hi" : "en";
       document.documentElement.lang = lang;
-
-      toggleHindiConvertBtn.style.display = lang === "hi" ? "inline-flex" : "none";
-
-      document.getElementById("lblWpm").textContent = ui.wpm;
-      document.getElementById("lblAcc").textContent = ui.acc;
-      document.getElementById("lblTime").textContent = ui.time;
-      document.getElementById("lblProg").textContent = ui.prog;
-      document.getElementById("pickerHeading").textContent = ui.pickerHeading;
-      hintText.textContent = ui.hint;
-      typingInput.placeholder = ui.placeholder;
+      hintText.textContent = lang === "hi"
+        ? "हिंदी कीबोर्ड मैप चालू | आगे बढ़ते ही ऑटो-स्क्रॉल"
+        : "English: Type each word smoothly | Auto-scrolls";
+      typingInput.placeholder = lang === "hi" ? "यहाँ हिंदी में टाइप करें..." : "Type here...";
+      buildVirtualKeyboard();
     }
 
     function renderTarget(typed = "") {
+      const words = currentTarget.split(" ");
+      const typedWords = typed.split(" ");
       textViewport.innerHTML = "";
-      for (let i = 0; i < currentTarget.length; i++) {
-        const ch = currentTarget[i];
-        const span = document.createElement("span");
-        span.className = "char";
-        span.textContent = ch === " " ? "\u00A0" : ch;
 
-        if (i < typed.length) {
-          span.classList.add(typed[i] === ch ? "correct" : "wrong");
-        } else if (i === typed.length) {
-          span.classList.add("current");
+      let activeSpan = null;
+      words.forEach((w, idx) => {
+        const span = document.createElement("span");
+        span.className = "word-unit";
+        span.textContent = w + (idx < words.length - 1 ? " " : "");
+
+        if (idx < typedWords.length - 1) {
+          span.classList.add(typedWords[idx] === w ? "done-ok" : "done-err");
+        } else if (idx === typedWords.length - 1) {
+          span.classList.add("active-word");
+          activeSpan = span;
+          nextWordBadge.textContent = "शब्द: " + w;
+          updateTargetKeyboardHint(w);
         }
         textViewport.appendChild(span);
-      }
+      });
 
-      const activeEl = textViewport.querySelector(".char.current");
-      if (activeEl) {
-        activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
-        const nextChar = currentTarget[typed.length];
-        nextKeyBadge.textContent = "Next: " + (nextChar === " " ? "SPACE" : nextChar);
-        updateTargetVirtualKey(nextChar);
+      if (!activeSpan) {
+        nextWordBadge.textContent = "पूरा ✓";
+        updateTargetKeyboardHint(null);
       } else {
-        nextKeyBadge.textContent = "Done ✓";
-        updateTargetVirtualKey(null);
+        activeSpan.scrollIntoView({ block: "nearest", behavior: "smooth" });
       }
 
       const pct = currentTarget.length
@@ -1010,7 +881,6 @@
       accVal.textContent = "100%";
       timeVal.textContent = "0s";
       progVal.textContent = "0%";
-
       const items = getCurrentItems();
       currentTarget = items[currentIndex] || items[0] || "";
       textViewport.scrollTop = 0;
@@ -1021,12 +891,9 @@
       if (!startTime) return;
       const elapsedSec = Math.max(1, Math.floor((Date.now() - startTime) / 1000));
       timeVal.textContent = elapsedSec + "s";
-
-      const typedLen = typingInput.value.length;
       const minutes = elapsedSec / 60;
-      const wpm = Math.round((typedLen / 5) / minutes);
+      const wpm = Math.round((typingInput.value.length / 5) / minutes);
       wpmVal.textContent = Number.isFinite(wpm) ? wpm : 0;
-
       const acc = totalKeystrokes > 0
         ? Math.max(0, Math.min(100, Math.round(((totalKeystrokes - wrongKeystrokes) / totalKeystrokes) * 100)))
         : 100;
@@ -1034,10 +901,10 @@
     }
 
     typingInput.addEventListener("input", () => {
-      if (langSelect.value === "hi" && hindiAutoMap && /[a-zA-Z]/.test(typingInput.value)) {
-        const pos = typingInput.selectionStart || typingInput.value.length;
-        const converted = romanToHindi(typingInput.value);
+      if (langSelect.value === "hi") {
+        const converted = mapStringToHindi(typingInput.value);
         if (converted !== typingInput.value) {
+          const pos = typingInput.selectionStart || converted.length;
           typingInput.value = converted;
           typingInput.setSelectionRange(pos, pos);
         }
@@ -1059,12 +926,6 @@
       updateStats();
     });
 
-    toggleHindiConvertBtn.addEventListener("click", () => {
-      hindiAutoMap = !hindiAutoMap;
-      toggleHindiConvertBtn.textContent = hindiAutoMap ? "🔤 Hindi Auto-Map: ON" : "🔤 Hindi Auto-Map: OFF";
-      toggleHindiConvertBtn.className = hindiAutoMap ? "success" : "warn";
-    });
-
     langSelect.addEventListener("change", () => {
       applyLanguageUI();
       populateLessons();
@@ -1073,38 +934,27 @@
 
     lessonSelect.addEventListener("change", () => {
       currentIndex = 0;
-      renderItemPills();
+      renderLineChips();
       resetSession();
     });
 
-    document.getElementById("nextItemBtn").addEventListener("click", () => {
+    document.getElementById("nextLineBtn").addEventListener("click", () => {
       const items = getCurrentItems();
       if (!items.length) return;
       currentIndex = (currentIndex + 1) % items.length;
-      renderItemPills();
+      renderLineChips();
       resetSession();
     });
 
     document.getElementById("restartBtn").addEventListener("click", resetSession);
-
-    document.getElementById("toggleProfileBtn").addEventListener("click", () => {
-      document.getElementById("profilePanel").classList.toggle("open");
-      document.getElementById("customBox").classList.remove("open");
-    });
-
-    document.getElementById("toggleCustomBtn").addEventListener("click", () => {
-      document.getElementById("customBox").classList.toggle("open");
-      document.getElementById("profilePanel").classList.remove("open");
-    });
-
-    document.getElementById("toggleVkbBtn").addEventListener("click", () => {
-      vkeyboard.classList.toggle("open");
-      updateTargetVirtualKey(currentTarget[typingInput.value.length] || null);
-    });
+    document.getElementById("toggleProfileBtn").addEventListener("click", () => document.getElementById("profilePanel").classList.add("open"));
+    document.getElementById("closeProfileBtn").addEventListener("click", () => document.getElementById("profilePanel").classList.remove("open"));
+    document.getElementById("toggleCustomBtn").addEventListener("click", () => document.getElementById("customBox").classList.add("open"));
+    document.getElementById("closeCustomBtn").addEventListener("click", () => document.getElementById("customBox").classList.remove("open"));
+    document.getElementById("toggleVkbBtn").addEventListener("click", () => vkeyboard.classList.toggle("open"));
 
     document.getElementById("saveProfileBtn").addEventListener("click", () => {
-      const nameVal = document.getElementById("profileNameInput").value.trim();
-      profileData.name = nameVal || "Guest";
+      profileData.name = document.getElementById("profileNameInput").value.trim() || "Guest";
       saveProfileStorage();
     });
 
@@ -1130,25 +980,21 @@
       const titleInput = document.getElementById("customTitle").value.trim();
       const bodyInput = document.getElementById("customTextInput").value.trim();
       if (!bodyInput) return;
-
       const lang = langSelect.value;
       const lines = bodyInput.split(/\n+/).map(s => s.trim()).filter(Boolean);
       customLessons.push({
         lang,
-        title: titleInput || ("Custom: " + bodyInput.slice(0, 20) + "..."),
+        title: titleInput || ("Custom: " + bodyInput.slice(0, 18)),
         items: lines.length ? lines : [bodyInput]
       });
       populateLessons();
       lessonSelect.value = String(getAllLessons(lang).length - 1);
       currentIndex = 0;
-      renderItemPills();
+      renderLineChips();
       document.getElementById("customBox").classList.remove("open");
-      document.getElementById("customTitle").value = "";
-      document.getElementById("customTextInput").value = "";
       resetSession();
     });
 
-    buildVirtualKeyboard();
     loadProfile();
     applyLanguageUI();
     populateLessons();
