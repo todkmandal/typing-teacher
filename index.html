@@ -17,6 +17,8 @@
       --danger: #ef4444;
       --border: #334155;
       --radius: 14px;
+      --hindi-font: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", system-ui, sans-serif;
+      --eng-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     * {
@@ -31,8 +33,16 @@
       min-height: 100dvh;
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      font-family: var(--hindi-font), var(--eng-font);
       overflow-x: hidden;
+    }
+
+    body.mode-hi {
+      font-family: var(--hindi-font);
+    }
+
+    body.mode-en {
+      font-family: var(--eng-font), var(--hindi-font);
     }
 
     .app {
@@ -51,14 +61,11 @@
       border-radius: var(--radius);
       padding: 10px 12px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 8px;
     }
 
     .brand-row {
-      width: 100%;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -68,7 +75,7 @@
 
     .brand {
       font-weight: 700;
-      font-size: clamp(1rem, 3.8vw, 1.25rem);
+      font-size: clamp(1.05rem, 4.2vw, 1.3rem);
     }
 
     .badges {
@@ -79,9 +86,9 @@
     }
 
     .badge {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card-2);
@@ -89,44 +96,59 @@
     }
 
     .badge.otg-on {
-      border-color: rgba(34, 197, 94, 0.5);
-      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.18);
       color: #86efac;
     }
 
     .badge.otg-off {
-      border-color: rgba(56, 189, 248, 0.45);
-      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.15);
       color: #bae6fd;
     }
 
     .controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .action-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       width: 100%;
     }
 
+    .action-row > button {
+      flex: 1 1 110px;
+    }
+
     select, button, textarea, input[type="text"] {
       font-family: inherit;
-      font-size: clamp(0.9rem, 3.4vw, 1rem);
+      font-size: clamp(0.95rem, 3.8vw, 1.05rem);
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--text);
-      padding: 8px 10px;
+      padding: 9px 11px;
     }
 
-    select {
-      flex: 1 1 160px;
-      min-height: 40px;
+    body.mode-hi select,
+    body.mode-hi textarea,
+    body.mode-hi input[type="text"] {
+      font-family: var(--hindi-font);
+    }
+
+    select, button {
+      min-height: 44px;
     }
 
     button {
       cursor: pointer;
       font-weight: 600;
-      min-height: 40px;
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      transition: transform 0.08s ease;
     }
 
     button:active {
@@ -166,12 +188,12 @@
     }
 
     .stat-label {
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
     .stat-val {
-      font-size: clamp(1rem, 4vw, 1.25rem);
+      font-size: clamp(1.05rem, 4.2vw, 1.3rem);
       font-weight: 700;
       margin-top: 2px;
     }
@@ -190,21 +212,6 @@
       display: flex;
     }
 
-    .passage-bar {
-      display: none;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
-    .passage-bar.open {
-      display: flex;
-    }
-
     .practice-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -212,7 +219,50 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
+      gap: 10px;
+    }
+
+    /* हर लेवल के 8 अलग-अलग विकल्पों की पट्टी */
+    .item-picker {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .item-picker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .item-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .item-pill {
+      min-height: 38px;
+      padding: 6px 4px;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: var(--text);
+    }
+
+    .item-pill.active {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
+      font-weight: 700;
     }
 
     .hint-bar {
@@ -221,30 +271,35 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: clamp(0.84rem, 3.1vw, 0.96rem);
+      font-size: clamp(0.9rem, 3.5vw, 1rem);
       color: #bae6fd;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 9px 11px;
     }
 
     .text-viewport {
-      height: clamp(135px, 25dvh, 225px);
+      height: clamp(110px, 20dvh, 175px);
       overflow-y: auto;
       overflow-x: hidden;
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      line-height: 1.82;
-      font-size: clamp(1.05rem, 4.2vw, 1.32rem);
+      line-height: 1.85;
+      font-size: clamp(1.15rem, 4.6vw, 1.45rem);
       word-break: break-word;
       scroll-behavior: smooth;
     }
 
+    body.mode-hi .text-viewport {
+      font-family: var(--hindi-font);
+      font-size: clamp(1.22rem, 4.8vw, 1.52rem);
+    }
+
     .text-viewport::-webkit-scrollbar {
-      width: 8px;
+      width: 9px;
     }
     .text-viewport::-webkit-scrollbar-track {
       background: #0f172a;
@@ -263,19 +318,24 @@
     .char.correct { color: #4ade80; }
     .char.wrong { color: #fff; background: var(--danger); }
     .char.current {
-      background: rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.3);
       color: #fff;
       border-bottom: 2px solid var(--accent);
     }
 
     #typingInput {
       width: 100%;
-      min-height: 66px;
+      min-height: 70px;
       max-height: 120px;
       resize: vertical;
-      font-size: clamp(1.05rem, 4.2vw, 1.22rem);
-      line-height: 1.5;
+      font-size: clamp(1.12rem, 4.5vw, 1.32rem);
+      line-height: 1.55;
       padding: 10px 12px;
+    }
+
+    body.mode-hi #typingInput {
+      font-family: var(--hindi-font);
+      font-size: clamp(1.18rem, 4.7vw, 1.38rem);
     }
 
     .vkeyboard {
@@ -300,9 +360,9 @@
       min-width: 0;
       flex: 1 1 0;
       max-width: 58px;
-      height: 36px;
-      padding: 0 4px;
-      font-size: clamp(0.75rem, 2.7vw, 0.92rem);
+      height: 38px;
+      padding: 0 3px;
+      font-size: clamp(0.78rem, 2.9vw, 0.95rem);
       border-radius: 7px;
       background: #1e293b;
       border: 1px solid #475569;
@@ -310,14 +370,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 36px;
+      min-height: 38px;
     }
     .vk-key.space {
       flex: 4.5 1 0;
       max-width: 240px;
     }
     .vk-key.target-key {
-      background: rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.3);
       border-color: var(--accent);
       color: #fff;
       box-shadow: 0 0 0 1px var(--accent);
@@ -337,7 +397,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
     th, td {
       padding: 8px;
@@ -350,15 +410,18 @@
       top: 0;
     }
 
+    /* लैंडस्केप मोड में साफ फिटिंग */
     @media (orientation: landscape) and (max-height: 540px) {
       .app { padding: 6px 10px 14px; gap: 6px; }
-      .text-viewport { height: 28dvh; font-size: clamp(1rem, 2.5vw, 1.18rem); line-height: 1.5; }
-      #typingInput { min-height: 44px; padding: 6px 10px; }
-      .vk-key { height: 28px; min-height: 28px; font-size: 0.72rem; }
+      .controls { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .item-pills { grid-template-columns: repeat(8, 1fr); }
+      .text-viewport { height: 24dvh; font-size: clamp(1.05rem, 2.6vw, 1.25rem); line-height: 1.55; }
+      #typingInput { min-height: 46px; padding: 7px 10px; }
+      .vk-key { height: 30px; min-height: 30px; font-size: 0.75rem; }
     }
   </style>
 </head>
-<body>
+<body class="mode-hi">
   <div class="app">
     <div class="topbar">
       <div class="brand-row">
@@ -371,14 +434,17 @@
 
       <div class="controls">
         <select id="langSelect" aria-label="Language">
+          <option value="hi">हिंदी Mode (Devanagari)</option>
           <option value="en">English Mode</option>
-          <option value="hi">हिंदी Mode</option>
         </select>
 
         <select id="lessonSelect" aria-label="Level"></select>
+      </div>
 
+      <div class="action-row">
+        <button id="toggleHindiConvertBtn" class="success" type="button">🔤 Hindi Auto-Map: ON</button>
         <button id="toggleProfileBtn" type="button">👤 Profile</button>
-        <button id="toggleVkbBtn" type="button">⌨️ Virtual Key</button>
+        <button id="toggleVkbBtn" type="button">⌨️ Keys</button>
         <button id="toggleCustomBtn" type="button">+ Custom</button>
         <button id="restartBtn" class="primary" type="button">Restart</button>
       </div>
@@ -388,7 +454,7 @@
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
         <input id="profileNameInput" type="text" placeholder="अपना नाम लिखें (प्रोफाइल बनाने के लिए)..." style="flex:1 1 200px;" />
         <button id="saveProfileBtn" class="success" type="button">Save Profile</button>
-        <button id="saveResultBtn" class="primary" type="button">Save Current Progress</button>
+        <button id="saveResultBtn" class="primary" type="button">Save Progress</button>
         <button id="clearHistoryBtn" class="warn" type="button">Clear History</button>
       </div>
 
@@ -398,7 +464,7 @@
         <table>
           <thead>
             <tr>
-              <th>Level / Passage</th>
+              <th>Level & Option</th>
               <th>WPM</th>
               <th>Acc</th>
               <th>Time</th>
@@ -412,7 +478,7 @@
 
     <div id="customBox" class="panel">
       <input id="customTitle" type="text" placeholder="लेसन का नाम लिखें..." />
-      <textarea id="customTextInput" rows="3" placeholder="यहाँ अपना लंबा पैराग्राफ या प्रैक्टिस टेक्स्ट पेस्ट करें..."></textarea>
+      <textarea id="customTextInput" rows="3" placeholder="यहाँ अपना टेक्स्ट या पैराग्राफ पेस्ट करें..."></textarea>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button id="saveCustomBtn" class="success" type="button">Save & Start</button>
       </div>
@@ -420,31 +486,35 @@
 
     <div class="stats">
       <div class="stat-box">
-        <div class="stat-label" id="lblWpm">WPM</div>
+        <div class="stat-label" id="lblWpm">स्पीड</div>
         <div class="stat-val" id="wpmVal">0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label" id="lblAcc">Accuracy</div>
+        <div class="stat-label" id="lblAcc">शुद्धता</div>
         <div class="stat-val" id="accVal">100%</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label" id="lblTime">Time</div>
+        <div class="stat-label" id="lblTime">समय</div>
         <div class="stat-val" id="timeVal">0s</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label" id="lblProg">Progress</div>
+        <div class="stat-label" id="lblProg">प्रगति</div>
         <div class="stat-val" id="progVal">0%</div>
       </div>
     </div>
 
     <div class="practice-card">
-      <div id="passageBar" class="passage-bar">
-        <select id="passageSelect" aria-label="Long Passage" style="flex:1 1 220px;"></select>
-        <button id="nextPassageBtn" class="success" type="button">Next Passage →</button>
+      <!-- हर लेवल के 8 अलग-अलग विकल्प (1 से 8 तक) -->
+      <div class="item-picker">
+        <div class="item-picker-top">
+          <span id="pickerHeading">इस लेवल के 8 अलग-अलग विकल्प (एक-एक करके प्रैक्टिस करें):</span>
+          <button id="nextItemBtn" class="primary" type="button" style="min-height:34px; padding:4px 10px; font-size:0.84rem;">Next (1–8) →</button>
+        </div>
+        <div id="itemPills" class="item-pills"></div>
       </div>
 
       <div class="hint-bar">
-        <span id="hintText">हाइलाइट किए गए अक्षर टाइप करें। लंबा गद्यांश अपने आप नीचे स्क्रॉल होगा।</span>
+        <span id="hintText">हिंदी मोड: हिंदी फ़ॉन्ट सक्रिय है। हाइलाइट किए गए अक्षर टाइप करें।</span>
         <span id="nextKeyBadge">Next: -</span>
       </div>
 
@@ -464,235 +534,232 @@
   </div>
 
   <script>
+    // प्रत्येक लेवल में ठीक 8 अलग-अलग लाइन/वाक्य/गद्यांश (अलग-अलग प्रैक्टिस के लिए)
     const LESSONS = {
-      en: [
-        {
-          title: "Level 1: Home Row Accuracy & Rhythm (8 Lines)",
-          lines: [
-            "asdf jkl; asdf jkl; fjdk slaa ;als fjdk slaa ;als",
-            "a sad lad; a glad dad; ask a lad; ask a dad;",
-            "all fall; all salad; fall flask; sad flask; a lad;",
-            "dad had a salad; lad had a flask; a sad fall; all;",
-            "jkl; asdf jkl; asdf ;als slaa fjdk ;als slaa fjdk",
-            "ask all lads; ask all dads; a flash; a glass; glad;",
-            "lad asks dad; dad asks lad; all lads ask a glad dad;",
-            "asdf jkl; a glad lad; a sad fall; all glass; flash;"
-          ]
-        },
-        {
-          title: "Level 2: Home Row + GH Finger Reach (8 Lines)",
-          lines: [
-            "ghgh fjdk slaa ;als ghgh fjdk slaa ;als hall flag",
-            "a glad flag; a half flash; a good dash; a small gash;",
-            "lad has a flag; dad has a hall; all lads dash fast;",
-            "ghgh jkl; asdf ghgh ;als slaa fjdk glad half flash;",
-            "flash a light; dash a mile; glad to see a friend;",
-            "half a glass; full flash; glad flag in the hall now;",
-            "lad and dad had a glad flag and a half flask; dash;",
-            "ghgh asdf jkl; glad half flash dash hall flag ask;"
-          ]
-        },
-        {
-          title: "Level 3: Top Row Speed & Control (8 Lines)",
-          lines: [
-            "qwerty uiop qwerty uiop qwer tyui port tour type wire",
-            "write a true report; type a pure word; quit early;",
-            "rope trip quite pour write pure quiet report right now;",
-            "uiop qwerty tour port type write true quiet rope trip;",
-            "your true word; our quiet tour; type your report fast;",
-            "put the quiet report on the top row right now; pure;",
-            "true words require quiet focus and steady daily drills;",
-            "qwerty uiop type write tour port true quiet report;"
-          ]
-        },
-        {
-          title: "Level 4: Bottom Row Precision & Flow (8 Lines)",
-          lines: [
-            "zxcv bnm,. zxcv bnm,. zoom vox can ban man van mix",
-            "mix box coin mob, bin. come back, move van now, zoom;",
-            "zoom in now, mix coin and box, ban extra noise today;",
-            "bnm,. zxcv can ban man van mix box coin mob, bin. now;",
-            "move the van near the box and check the coin carefully;",
-            "clean work brings calm mind and clear typing results;",
-            "every small step counts when you practice every single day;",
-            "zxcv bnm,. zoom mix box coin can ban man van now."
-          ]
-        },
-        {
-          title: "Level 5: Speed & Accuracy Sentence Drills (8 Lines)",
-          lines: [
-            "red red red run urn rule true sure user read dear fear",
-            "near here clear year gear team seam beam dream stream",
-            "a red rule is true for every learner who practices daily;",
-            "read each line carefully and type without rushing ahead;",
-            "speed grows naturally when accuracy stays high and steady;",
-            "keep your fingers light on the home row keys at all times;",
-            "check every word before moving to the very next line;",
-            "consistent daily practice turns steady effort into real speed;"
-          ]
-        },
-        {
-          title: "Level 6: Exam & Clerk Final — 8 Long Passages",
-          passages: [
-            {
-              name: "Passage 1: Daily Discipline & Typing Speed",
-              text: "Building strong typing speed does not happen by rushing blindly through keys during a timed test. True improvement starts when you keep your posture upright, relax your shoulders, and place your fingers gently on the home row keys. Focus on accuracy first so your brain builds dependable muscle memory for every letter, punctuation mark, and space. Over time, your fingers recognize common words and phrases automatically, allowing your net typing speed to climb smoothly without frequent backspaces or sudden hesitation."
-            },
-            {
-              name: "Passage 2: Power of Consistent Practice",
-              text: "A short, focused typing session every single day is far more effective than a marathon practice session once in a while. When you practice consistently, your eyes stay locked on the source text instead of drifting down to check your hands on the keyboard. Each completed paragraph trains your rhythm, mental stamina, and steady concentration, which helps you stay calm and accurate during official clerical exams and busy daily office schedules."
-            },
-            {
-              name: "Passage 3: Accuracy Before Speed",
-              text: "Many aspirants try to type at maximum speed from the very first week and end up making avoidable spelling or spacing mistakes. Slowing down just enough to strike every key cleanly saves precious time that would otherwise be lost correcting errors and losing rhythm. Once your accuracy stays consistently above ninety five percent on long passages, increasing your pace becomes natural, controlled, and reliable."
-            },
-            {
-              name: "Passage 4: Digital Skills in Administrative Work",
-              text: "In modern offices and public service centers, fast and accurate typing is an essential daily skill that saves hours every week. Whether you are drafting official letters, maintaining records, preparing reports, or entering citizen details, clean and error-free typing reduces fatigue and prevents costly mistakes. Mastering both speed and accuracy gives you confidence and efficiency across almost every administrative task."
-            },
-            {
-              name: "Passage 5: Calm Focus Under Time Pressure",
-              text: "Official typing tests often feel stressful because of the ticking clock and strict speed or accuracy requirements, yet panic only disrupts finger coordination. Take a calm, steady breath before starting, maintain an even cadence from one sentence to the next, and treat every line as a fresh chance to stay accurate. Steady composure under pressure is one of the strongest advantages any serious typist can build."
-            },
-            {
-              name: "Passage 6: Finger Coordination & Even Rhythm",
-              text: "High-speed typing feels like a steady musical beat rather than a series of jerky bursts followed by pauses. Each finger is responsible for specific keys so that no single finger is overworked while others remain idle. By keeping an even rhythm across spaces, commas, periods, and capital letters, you can sustain higher speeds across lengthy paragraphs without tiring your wrists or fingers."
-            },
-            {
-              name: "Passage 7: Identifying & Fixing Weak Keys",
-              text: "Every typist has particular letters, number combinations, or word endings that cause occasional slips during fast typing. Instead of feeling frustrated when an error appears, pay attention to which keys trip you up and give them extra calm practice. Converting weak spots into strong habits is one of the fastest ways to raise your net words per minute and improve overall test reliability."
-            },
-            {
-              name: "Passage 8: Long-Term Mastery & Exam Readiness",
-              text: "True mastery in typing comes from patience, disciplined habits, and honest review of your results after every practice round. Track your speed, accuracy, and completion rate regularly, learn from each session, and keep testing yourself on longer passages. With consistent daily effort, typing becomes smooth, accurate, and dependable whenever you appear for an exam or handle important work."
-            }
-          ]
-        }
-      ],
       hi: [
         {
-          title: "लेवल 1: होम रो गति व शुद्धता (8 लाइन)",
-          lines: [
-            "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध प फ ब भ य र ल व स ह।",
-            "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध प फ ब भ य र ल व स ह।",
-            "कक खख गग घघ चच छछ जज झझ टट ठठ डड ढढ तत थथ दद धध।",
-            "पप फफ बब भभ यय रर लल वव सस हह कख गग घघ चच छछ।",
-            "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध प फ ब भ य र ल व स ह।",
-            "नियमित अभ्यास से उंगलियां कीबोर्ड पर सहज और तेज हो जाती हैं।",
-            "सही उंगली से सही कुंजी दबाने की पक्की आदत बनाएं।",
-            "क ख ग घ च छ ज झ ट ठ ड ढ त थ द ध प फ ब भ य र ल व स ह।"
+          title: "लेवल 1: होम रो अभ्यास (8 अलग लाइन)",
+          items: [
+            "क ख ग घ च छ ज झ",
+            "ट ठ ड ढ त थ द ध",
+            "प फ ब भ य र ल व",
+            "स ह क ख ग घ च छ",
+            "कक खख गग घघ चच छछ",
+            "जज झझ टट ठठ डड ढढ",
+            "तत थथ दद धध पप फफ",
+            "बब भभ यय रर लल वव सस हह"
           ]
         },
         {
-          title: "लेवल 2: शब्द प्रवाह अभ्यास (8 लाइन)",
-          lines: [
-            "कमल कलम घर चल फल जल मन तन धन सरल नहर शहर मगर डगर।",
-            "कमल घर चल। कलम से लिख। मन लगाकर साफ अभ्यास कर।",
-            "सरल मार्ग अपनाओ और हर दिन नियमित रूप से टाइपिंग करो।",
-            "नहर किनारे सुंदर शहर बसा है। स्वच्छ जल जीवन का आधार है।",
-            "कमल कलम घर चल फल जल मन तन धन सरल नहर शहर मगर डगर।",
-            "हर शब्द को ध्यान से देखें और सही मात्रा के साथ टाइप करें।",
-            "जल्दबाजी के बजाय शुद्धता पर पहले ध्यान दें ताकि गति बढ़े।",
-            "कमल कलम घर चल फल जल मन तन धन सरल नहर शहर मगर डगर।"
+          title: "लेवल 2: शब्द अभ्यास (8 अलग लाइन)",
+          items: [
+            "कमल कलम घर चल फल जल",
+            "मन तन धन सरल नहर शहर",
+            "मगर डगर पल हल बल कल",
+            "कमल घर चल और कलम से लिख",
+            "मन लगाकर साफ अभ्यास कर",
+            "नहर किनारे सुंदर शहर बसा है",
+            "स्वच्छ जल जीवन का आधार है",
+            "हर दिन शांत मन से टाइपिंग कर"
           ]
         },
         {
-          title: "लेवल 3: मात्रा व वाक्य गति (8 लाइन)",
-          lines: [
-            "भारत हमारा देश है। हमें अपने देश और संस्कृति पर गर्व है।",
-            "शिक्षा, अनुशासन और परिश्रम से जीवन में नई दिशा मिलती है।",
-            "सुबह शांत मन से नियमित अभ्यास करना बहुत लाभदायक होता है।",
-            "सही बैठने की मुद्रा और हल्का हाथ टाइपिंग को तेज बनाता है।",
+          title: "लेवल 3: मात्रा अभ्यास (8 अलग वाक्य)",
+          items: [
+            "भारत हमारा देश है।",
+            "हमें अपने देश और संस्कृति पर गर्व है।",
+            "शिक्षा और परिश्रम से जीवन में नई दिशा मिलती है।",
+            "सुबह नियमित अभ्यास करना बहुत लाभदायक होता है।",
+            "सही बैठने की मुद्रा और हल्का हाथ गति बढ़ाता है।",
             "गलतियों को सुधारते हुए आगे बढ़ना ही सच्चा अभ्यास है।",
             "हर वाक्य को पूरा करने के बाद पूर्ण विराम का ध्यान रखें।",
-            "निरंतर प्रयास से कठिन अभ्यास भी सरल लगने लगते हैं।",
-            "भारत हमारा देश है। नियमित अभ्यास से गति और शुद्धता बढ़ती है।"
+            "निरंतर प्रयास से कठिन अभ्यास भी सरल लगने लगते हैं।"
           ]
         },
         {
-          title: "लेवल 4: परीक्षा गति व नियंत्रण (8 लाइन)",
-          lines: [
-            "प्रतियोगी परीक्षाओं में शुद्धता और गति दोनों का विशेष महत्व है।",
-            "टाइपिंग करते समय स्क्रीन पर नजर रखें और अनावश्यक तनाव न लें।",
-            "एक पंक्ति पूरी होने पर अगली पंक्ति अपने आप सामने आती रहेगी।",
-            "लंबे मैटर में धैर्य बनाए रखना सबसे महत्वपूर्ण गुण होता है।",
-            "प्रत्येक शब्द की वर्तनी और रिक्त स्थान पर पूरा ध्यान दें।",
-            "प्रतिदिन कम से कम तीस मिनट का अभ्यास आपकी स्पीड बढ़ाता है।",
+          title: "लेवल 4: परीक्षा वाक्य अभ्यास (8 अलग वाक्य)",
+          items: [
+            "प्रतियोगी परीक्षाओं में शुद्धता और गति दोनों का महत्व है।",
+            "टाइपिंग करते समय स्क्रीन पर नजर रखें और तनाव न लें।",
+            "लंबे मैटर में धैर्य बनाए रखना सबसे महत्वपूर्ण गुण है।",
+            "प्रत्येक शब्द की वर्तनी और स्पेस पर पूरा ध्यान दें।",
+            "प्रतिदिन तीस मिनट का अभ्यास आपकी स्पीड बढ़ाता है।",
             "आत्मविश्वास और निरंतरता से लक्ष्य अवश्य प्राप्त होता है।",
-            "प्रतियोगी परीक्षाओं में शुद्धता और गति दोनों का विशेष महत्व है।"
+            "तेज गति के लिए शुद्धता पहली शर्त है।",
+            "हर शब्द को स्पष्ट और सही रूप में टाइप करें।"
           ]
         },
         {
-          title: "लेवल 5: तेज गति वाक्य अभ्यास (8 लाइन)",
-          lines: [
-            "समय सबसे मूल्यवान संसाधन है, जो एक बार बीत जाए तो लौटता नहीं।",
-            "जो व्यक्ति समय का सम्मान करता है, समय भी उसका साथ देता है।",
+          title: "लेवल 5: तेज गति वाक्य (8 अलग वाक्य)",
+          items: [
+            "समय सबसे मूल्यवान संसाधन है, जो बीत जाए तो लौटता नहीं।",
+            "जो व्यक्ति समय का सम्मान करता है, समय उसका साथ देता है।",
             "डिजिटल युग में कंप्यूटर और टाइपिंग कौशल हर क्षेत्र में उपयोगी हैं।",
             "दफ्तर के काम से लेकर ऑनलाइन कार्यों तक तेज टाइपिंग समय बचाती है।",
             "अभ्यास के दौरान हाथ और कलाई को आरामदायक स्थिति में रखें।",
             "गलत अक्षर दब जाए तो घबराएं नहीं, शांत मन से आगे बढ़ें।",
-            "लगातार अभ्यास से आपकी उंगलियों की तालमेल क्षमता मजबूत होगी।",
-            "समय सबसे मूल्यवान संसाधन है, जो एक बार बीत जाए तो लौटता नहीं।"
+            "लगातार अभ्यास से उंगलियों की तालमेल क्षमता मजबूत होती है।",
+            "नियमित अभ्यास से आप कुशल टाइपिस्ट बन सकते हैं।"
           ]
         },
         {
-          title: "लेवल 6: फाइनल परीक्षा अभ्यास — 8 लंबे गद्यांश",
-          passages: [
-            {
-              name: "गद्यांश 1: नियमित अभ्यास और गति का रहस्य",
-              text: "टाइपिंग की गति बढ़ाने के लिए परीक्षा या अभ्यास के दौरान जल्दबाजी करने के बजाय नियमितता और शुद्धता पर ध्यान देना सबसे आवश्यक है। जब आप हर दिन शांत मन और सही मुद्रा में अभ्यास करते हैं, तो उंगलियां अपने आप सही कुंजियों को पहचानने लगती हैं। शुरुआत में शुद्धता बनाए रखने से बार-बार सुधार करने की जरूरत नहीं पड़ती और आपकी वास्तविक टाइपिंग स्पीड तेजी से और स्थायी रूप से बढ़ने लगती है।"
-            },
-            {
-              name: "गद्यांश 2: धैर्य, लय और एकाग्रता का महत्व",
-              text: "लंबा गद्यांश टाइप करते समय पूरा मैटर एक साथ देखकर घबराना या हड़बड़ाना नहीं चाहिए। जिस पंक्ति पर आप टाइप कर रहे हैं, उसी पर ध्यान केंद्रित रखें और शब्दों के बीच एक समान लय बनाए रखें। एकाग्रता और धैर्य के साथ किया गया अभ्यास न केवल गति बढ़ाता है, बल्कि लंबे समय तक बिना थके काम करने की क्षमता भी विकसित करता है।"
-            },
-            {
-              name: "गद्यांश 3: शुद्धता पहले, गति बाद में",
-              text: "अधिकतर नए सीखने वाले अभ्यर्थी पहले ही दिन से तेज टाइपिंग करने की कोशिश करते हैं, जिससे वर्तनी और मात्रा की गलतियां बढ़ जाती हैं। यदि आप सही अक्षर, सही मात्रा और सही स्पेस के साथ अभ्यास करते हैं, तो गति अपने आप संतुलित और तेज होती जाती है। ऊंची शुद्धता के साथ अभ्यास करने से सरकारी परीक्षाओं और दफ्तर के कार्यों में बेहतर परिणाम मिलते हैं।"
-            },
-            {
-              name: "गद्यांश 4: प्रशासनिक और डिजिटल कार्य में टाइपिंग",
-              text: "आज के डिजिटल प्रशासन और कार्यालयीन कार्यों में तेज और सटीक टाइपिंग एक अत्यंत उपयोगी कौशल बन चुकी है। चाहे आवेदन पत्र तैयार करना हो, रिकॉर्ड दर्ज करना हो, रिपोर्ट बनानी हो या सूचनाएं भेजनी हों, शुद्ध टाइपिंग से समय और श्रम दोनों की बड़ी बचत होती है। जो व्यक्ति नियमित रूप से अपनी टाइपिंग सुधारता है, उसका आत्मविश्वास हर कार्य में स्पष्ट दिखाई देता है।"
-            },
-            {
-              name: "गद्यांश 5: समय सीमा में शांत मन से टाइपिंग",
-              text: "टाइपिंग परीक्षा के दौरान चलती हुई घड़ी को बार-बार देखते रहने से कई बार उंगलियों का तालमेल बिगड़ने लगता है। बेहतर यही है कि शुरू करने से पहले गहरी सांस लें, मन को शांत रखें और एक समान गति से आगे बढ़ें। शांत चित्त और संतुलित लय के साथ टाइप करने पर त्रुटियां कम होती हैं और नेट स्पीड अधिक निकलती है।"
-            },
-            {
-              name: "गद्यांश 6: उंगलियों का संतुलन और कार्यक्षमता",
-              text: "कुशल टाइपिंग एक सुव्यवस्थित लय की तरह चलती है, जहां हर उंगली अपनी तय कुंजियों को सहजता और संतुलन के साथ दबाती है। यदि किसी एक उंगली पर अधिक दबाव पड़ता है या हाथ कड़े रहते हैं, तो थकान जल्दी आती है और गति रुकती है। हल्के हाथ और संतुलित लय से लंबे गद्यांश भी आसानी से और आत्मविश्वास के साथ पूरे किए जा सकते हैं।"
-            },
-            {
-              name: "गद्यांश 7: अपनी गलतियों को पहचानकर सुधारना",
-              text: "हर अभ्यास सत्र के बाद यह देखना बहुत उपयोगी होता है कि किन अक्षरों, मात्राओं या शब्दों में सबसे अधिक गलती हुई। उन कमजोर हिस्सों को पहचानकर शांत मन से दोबारा अभ्यास करने से एक्यूरेसी तेजी से सुधरती है। अपनी गलतियों से सीखते हुए आगे बढ़ना ही एक कुशल और भरोसेमंद टाइपिस्ट बनने का सबसे मजबूत मार्ग है।"
-            },
-            {
-              name: "गद्यांश 8: निरंतरता से परीक्षा की पूर्ण तैयारी",
-              text: "किसी भी कौशल में निपुणता अचानक नहीं आती, बल्कि वह प्रतिदिन के निरंतर और अनुशासित प्रयासों से बनती है। अपनी प्रोफाइल में स्पीड, शुद्धता और प्रैक्टिस का रिकॉर्ड नियमित रूप से देखते रहें, अपनी प्रगति का आकलन करें और नए लंबे गद्यांशों के साथ अभ्यास जारी रखें। निरंतर अभ्यास ही आपको तेज, सटीक और आत्मविश्वासी टाइपिस्ट बनाता है।"
-            }
+          title: "लेवल 6: फाइनल — 8 अलग-अलग लंबे गद्यांश",
+          items: [
+            "टाइपिंग की गति बढ़ाने के लिए परीक्षा या अभ्यास के दौरान जल्दबाजी करने के बजाय नियमितता और शुद्धता पर ध्यान देना सबसे आवश्यक है। जब आप हर दिन शांत मन और सही मुद्रा में अभ्यास करते हैं, तो उंगलियां अपने आप सही कुंजियों को पहचानने लगती हैं और आपकी वास्तविक टाइपिंग स्पीड तेजी से बढ़ने लगती है।",
+            "लंबा गद्यांश टाइप करते समय पूरा मैटर एक साथ देखकर घबराना या हड़बड़ाना नहीं चाहिए। जिस पंक्ति या हिस्से पर आप टाइप कर रहे हैं, उसी पर ध्यान केंद्रित रखें और शब्दों के बीच एक समान लय बनाए रखें। एकाग्रता के साथ किया गया अभ्यास लंबे समय तक बिना थके काम करने की क्षमता विकसित करता है।",
+            "अधिकतर नए सीखने वाले अभ्यर्थी पहले ही दिन से तेज टाइपिंग करने की कोशिश करते हैं, जिससे वर्तनी और मात्रा की गलतियां बढ़ जाती हैं। यदि आप सही अक्षर, सही मात्रा और सही स्पेस के साथ अभ्यास करते हैं, तो गति अपने आप संतुलित और तेज होती जाती है।",
+            "आज के डिजिटल प्रशासन और कार्यालयीन कार्यों में तेज और सटीक टाइपिंग एक अत्यंत उपयोगी कौशल बन चुकी है। चाहे आवेदन पत्र तैयार करना हो, रिकॉर्ड दर्ज करना हो या रिपोर्ट बनानी हो, शुद्ध टाइपिंग से समय और श्रम दोनों की बड़ी बचत होती है।",
+            "टाइपिंग परीक्षा के दौरान चलती हुई घड़ी को बार-बार देखते रहने से कई बार उंगलियों का तालमेल बिगड़ने लगता है। बेहतर यही है कि शुरू करने से पहले गहरी सांस लें, मन को शांत रखें और एक समान गति से आगे बढ़ें ताकि त्रुटियां कम हों।",
+            "कुशल टाइपिंग एक सुव्यवस्थित लय की तरह चलती है, जहां हर उंगली अपनी तय कुंजियों को सहजता और संतुलन के साथ दबाती है। यदि किसी एक उंगली पर अधिक दबाव पड़ता है या हाथ कड़े रहते हैं, तो थकान जल्दी आती है और गति रुकती है।",
+            "हर अभ्यास सत्र के बाद यह देखना बहुत उपयोगी होता है कि किन अक्षरों, मात्राओं या शब्दों में सबसे अधिक गलती हुई। उन कमजोर हिस्सों को पहचानकर शांत मन से दोबारा अभ्यास करने से एक्यूरेसी तेजी से सुधरती है।",
+            "किसी भी कौशल में निपुणता अचानक नहीं मिलती, बल्कि वह प्रतिदिन के निरंतर और अनुशासित प्रयासों से बनती है। अपनी प्रोफाइल में स्पीड, शुद्धता और प्रैक्टिस का रिकॉर्ड नियमित रूप से देखते रहें और नए गद्यांशों के साथ अभ्यास जारी रखें।"
+          ]
+        }
+      ],
+      en: [
+        {
+          title: "Level 1: Home Row Drills (8 Separate Lines)",
+          items: [
+            "asdf jkl; asdf jkl;",
+            "fjdk slaa ;als fjdk",
+            "a sad lad; a glad dad;",
+            "ask a lad; ask a dad;",
+            "all fall; all salad;",
+            "fall flask; sad flask;",
+            "dad had a salad; lad had a flask;",
+            "ask all lads; ask all dads;"
+          ]
+        },
+        {
+          title: "Level 2: Home Row + GH (8 Separate Lines)",
+          items: [
+            "ghgh fjdk slaa ;als",
+            "a glad flag; a half flash;",
+            "a good dash; a small gash;",
+            "lad has a flag; dad has a hall;",
+            "flash a light; dash a mile;",
+            "glad to see a friend today;",
+            "half a glass; full flash;",
+            "ghgh asdf jkl; glad half flash;"
+          ]
+        },
+        {
+          title: "Level 3: Top Row Drills (8 Separate Lines)",
+          items: [
+            "qwerty uiop qwerty uiop",
+            "qwer tyui port tour type wire",
+            "write a true report today;",
+            "type a pure word; quit early;",
+            "rope trip quite pour write pure;",
+            "your true word; our quiet tour;",
+            "true words require quiet focus;",
+            "qwerty uiop type write tour port;"
+          ]
+        },
+        {
+          title: "Level 4: Bottom Row Drills (8 Separate Lines)",
+          items: [
+            "zxcv bnm,. zxcv bnm,.",
+            "zoom vox can ban man van mix",
+            "mix box coin mob, bin. come back;",
+            "move van now, zoom in now;",
+            "mix coin and box, ban extra noise;",
+            "move the van near the box carefully;",
+            "clean work brings calm mind;",
+            "every small step counts every day;"
+          ]
+        },
+        {
+          title: "Level 5: Speed & Accuracy Sentences (8 Separate)",
+          items: [
+            "red red red run urn rule true sure",
+            "user read dear fear near here clear",
+            "a red rule is true for every daily learner;",
+            "read each line carefully and type without rushing;",
+            "speed grows naturally when accuracy stays steady;",
+            "keep your fingers light on the home row keys;",
+            "check every word before moving to the next line;",
+            "consistent daily practice turns effort into speed;"
+          ]
+        },
+        {
+          title: "Level 6: Final — 8 Separate Long Passages",
+          items: [
+            "Building strong typing speed does not happen by rushing blindly through keys during a timed test. True improvement starts when you keep your posture upright, relax your shoulders, and place your fingers gently on the home row keys so your brain builds dependable muscle memory for every letter and space.",
+            "A short, focused typing session every single day is far more effective than a long practice session once in a while. When you practice consistently, your eyes stay locked on the screen text instead of drifting down to check your hands on the keyboard during exams and office work.",
+            "Many aspirants try to type at maximum speed from the very first week and end up making avoidable spelling or spacing mistakes. Slowing down just enough to strike every key cleanly saves precious time that would otherwise be lost fixing errors and losing your steady rhythm.",
+            "In modern offices and service centers, fast and accurate typing is a practical daily skill that saves hours every week. Whether you are drafting letters, maintaining records, preparing reports, or entering details, clean and error-free typing reduces fatigue and builds confidence.",
+            "Official typing tests often feel stressful because of the ticking clock and strict accuracy rules, yet panic only slows down finger coordination. Take a calm, steady breath before starting, maintain an even cadence from word to word, and treat every line as a fresh chance to stay accurate.",
+            "High-speed typing feels like a steady musical beat rather than a series of jerky bursts followed by pauses. Each finger is responsible for specific keys so no single finger is overworked while others remain idle across spaces, commas, periods, and long paragraphs.",
+            "Every typist has particular letters, combinations, or word endings that cause occasional slips during fast typing. Instead of feeling frustrated when an error appears, notice which keys trip you up and give them extra calm attention during practice to raise your net speed.",
+            "True mastery in typing comes from patience, disciplined habits, and honest review of your results after every practice round. Track your speed, accuracy, and completion rate regularly, learn from each session, and keep testing yourself on longer passages with steady focus."
           ]
         }
       ]
     };
 
     const UI_TEXT = {
-      en: {
-        wpm: "WPM",
-        acc: "Accuracy",
-        time: "Time",
-        prog: "Progress",
-        hint: "English Mode: Type highlighted text. Long passages auto-scroll line by line.",
-        placeholder: "Start typing here (Mobile or OTG Keyboard)..."
-      },
       hi: {
         wpm: "स्पीड (WPM)",
         acc: "शुद्धता",
         time: "समय",
         prog: "प्रगति",
-        hint: "हिंदी मोड: हाइलाइट किए गए अक्षर टाइप करें। लंबा गद्यांश अपने आप नीचे स्क्रॉल होगा।",
-        placeholder: "यहाँ टाइप करना शुरू करें..."
+        pickerHeading: "इस लेवल के 8 अलग-अलग विकल्प (एक-एक करके प्रैक्टिस करें):",
+        hint: "हिंदी मोड: हिंदी फ़ॉन्ट सक्रिय है। हाइलाइट किए गए अक्षर टाइप करें।",
+        placeholder: "यहाँ हिंदी में टाइप करना शुरू करें..."
+      },
+      en: {
+        wpm: "WPM",
+        acc: "Accuracy",
+        time: "Time",
+        prog: "Progress",
+        pickerHeading: "8 Separate Items in This Level (Practice One by One):",
+        hint: "English Mode: Type the highlighted characters smoothly.",
+        placeholder: "Start typing here (Mobile or OTG Keyboard)..."
       }
     };
+
+    // सरल व सटीक Hinglish -> Hindi Devanagari मैपिंग (जब डिवाइस में हिंदी कीबोर्ड ऑन न हो)
+    const HINGLISH_MAP = [
+      ["ksh", "क्ष"], ["gya", "ज्ञ"], ["tra", "त्र"], ["shri", "श्री"], ["shr", "श्र"],
+      ["chh", "छ"], ["kh", "ख"], ["gh", "घ"], ["ch", "च"], ["jh", "झ"],
+      ["th", "थ"], ["dh", "ध"], ["ph", "फ"], ["bh", "भ"], ["sh", "श"],
+      ["aa", "आ"], ["ee", "ई"], ["ii", "ई"], ["oo", "ऊ"], ["uu", "ऊ"],
+      ["ai", "ऐ"], ["au", "औ"], ["ri", "ऋ"],
+      ["a", "अ"], ["i", "इ"], ["u", "उ"], ["e", "ए"], ["o", "ओ"],
+      ["k", "क"], ["g", "ग"], ["c", "क"], ["j", "ज"], ["z", "ज़"],
+      ["t", "त"], ["d", "द"], ["n", "न"], ["p", "प"], ["f", "फ़"],
+      ["b", "ब"], ["m", "म"], ["y", "य"], ["r", "र"], ["l", "ल"],
+      ["v", "व"], ["w", "व"], ["s", "स"], ["h", "ह"], ["q", "क"], ["x", "क्स"]
+    ];
+
+    function romanToHindi(text) {
+      let out = "";
+      let i = 0;
+      const lower = text.toLowerCase();
+      while (i < text.length) {
+        const ch = text[i];
+        if (!/[a-zA-Z]/.test(ch)) {
+          out += ch;
+          i++;
+          continue;
+        }
+        let matched = false;
+        for (const [pat, dev] of HINGLISH_MAP) {
+          if (lower.startsWith(pat, i)) {
+            out += dev;
+            i += pat.length;
+            matched = true;
+            break;
+          }
+        }
+        if (!matched) {
+          out += ch;
+          i++;
+        }
+      }
+      return out;
+    }
 
     const VKB_ROWS = [
       ["1","2","3","4","5","6","7","8","9","0","-","="],
@@ -702,19 +769,20 @@
       ["Space"]
     ];
 
-    const STORAGE_KEY = "typing_teacher_profile_v1";
+    const STORAGE_KEY = "typing_teacher_profile_v2";
     let profileData = { name: "Guest", history: [] };
     let customLessons = [];
+    let currentIndex = 0;
     let currentTarget = "";
     let startTime = null;
     let timerId = null;
     let totalKeystrokes = 0;
     let wrongKeystrokes = 0;
+    let hindiAutoMap = true;
 
     const langSelect = document.getElementById("langSelect");
     const lessonSelect = document.getElementById("lessonSelect");
-    const passageBar = document.getElementById("passageBar");
-    const passageSelect = document.getElementById("passageSelect");
+    const itemPills = document.getElementById("itemPills");
     const textViewport = document.getElementById("textViewport");
     const typingInput = document.getElementById("typingInput");
     const hintText = document.getElementById("hintText");
@@ -726,6 +794,7 @@
     const otgBadge = document.getElementById("otgBadge");
     const profileBadge = document.getElementById("profileBadge");
     const vkeyboard = document.getElementById("vkeyboard");
+    const toggleHindiConvertBtn = document.getElementById("toggleHindiConvertBtn");
 
     function loadProfile() {
       try {
@@ -836,6 +905,34 @@
       return [...(LESSONS[lang] || []), ...customLessons.filter(l => l.lang === lang)];
     }
 
+    function getCurrentItems() {
+      const lang = langSelect.value;
+      const list = getAllLessons(lang);
+      const selected = list[lessonSelect.value] || list[0];
+      if (!selected) return [];
+      if (Array.isArray(selected.items)) return selected.items;
+      if (Array.isArray(selected.lines)) return selected.lines;
+      if (selected.text) return [selected.text];
+      return [];
+    }
+
+    function renderItemPills() {
+      const items = getCurrentItems();
+      itemPills.innerHTML = "";
+      items.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "item-pill" + (idx === currentIndex ? " active" : "");
+        btn.textContent = `#${idx + 1}`;
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          renderItemPills();
+          resetSession();
+        });
+        itemPills.appendChild(btn);
+      });
+    }
+
     function populateLessons() {
       const lang = langSelect.value;
       const list = getAllLessons(lang);
@@ -846,35 +943,25 @@
         opt.textContent = item.title;
         lessonSelect.appendChild(opt);
       });
-      syncPassageSelector();
-    }
-
-    function syncPassageSelector() {
-      const lang = langSelect.value;
-      const list = getAllLessons(lang);
-      const selected = list[lessonSelect.value] || list[0];
-      if (selected && Array.isArray(selected.passages) && selected.passages.length > 0) {
-        passageBar.classList.add("open");
-        passageSelect.innerHTML = "";
-        selected.passages.forEach((p, i) => {
-          const opt = document.createElement("option");
-          opt.value = i;
-          opt.textContent = p.name;
-          passageSelect.appendChild(opt);
-        });
-      } else {
-        passageBar.classList.remove("open");
-        passageSelect.innerHTML = "";
-      }
+      currentIndex = 0;
+      renderItemPills();
     }
 
     function applyLanguageUI() {
       const lang = langSelect.value;
       const ui = UI_TEXT[lang];
+      document.body.classList.toggle("mode-hi", lang === "hi");
+      document.body.classList.toggle("mode-en", lang === "en");
+      typingInput.lang = lang === "hi" ? "hi" : "en";
+      document.documentElement.lang = lang;
+
+      toggleHindiConvertBtn.style.display = lang === "hi" ? "inline-flex" : "none";
+
       document.getElementById("lblWpm").textContent = ui.wpm;
       document.getElementById("lblAcc").textContent = ui.acc;
       document.getElementById("lblTime").textContent = ui.time;
       document.getElementById("lblProg").textContent = ui.prog;
+      document.getElementById("pickerHeading").textContent = ui.pickerHeading;
       hintText.textContent = ui.hint;
       typingInput.placeholder = ui.placeholder;
     }
@@ -883,10 +970,6 @@
       textViewport.innerHTML = "";
       for (let i = 0; i < currentTarget.length; i++) {
         const ch = currentTarget[i];
-        if (ch === "\n") {
-          textViewport.appendChild(document.createElement("br"));
-          continue;
-        }
         const span = document.createElement("span");
         span.className = "char";
         span.textContent = ch === " " ? "\u00A0" : ch;
@@ -903,7 +986,7 @@
       if (activeEl) {
         activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
         const nextChar = currentTarget[typed.length];
-        nextKeyBadge.textContent = "Next: " + (nextChar === " " ? "SPACE" : (nextChar === "\n" ? "ENTER" : nextChar));
+        nextKeyBadge.textContent = "Next: " + (nextChar === " " ? "SPACE" : nextChar);
         updateTargetVirtualKey(nextChar);
       } else {
         nextKeyBadge.textContent = "Done ✓";
@@ -914,18 +997,6 @@
         ? Math.min(100, Math.round((typed.length / currentTarget.length) * 100))
         : 0;
       progVal.textContent = pct + "%";
-    }
-
-    function getActiveLabel() {
-      const lang = langSelect.value;
-      const list = getAllLessons(lang);
-      const selected = list[lessonSelect.value] || list[0];
-      if (!selected) return "Lesson";
-      if (Array.isArray(selected.passages) && selected.passages.length > 0) {
-        const p = selected.passages[passageSelect.value] || selected.passages[0];
-        return `L6 - ${p.name}`;
-      }
-      return selected.title;
     }
 
     function resetSession() {
@@ -940,19 +1011,8 @@
       timeVal.textContent = "0s";
       progVal.textContent = "0%";
 
-      const lang = langSelect.value;
-      const list = getAllLessons(lang);
-      const selected = list[lessonSelect.value] || list[0];
-
-      if (selected && Array.isArray(selected.passages) && selected.passages.length > 0) {
-        const p = selected.passages[passageSelect.value] || selected.passages[0];
-        currentTarget = p ? p.text : "";
-      } else if (selected && Array.isArray(selected.lines)) {
-        currentTarget = selected.lines.join("\n");
-      } else {
-        currentTarget = selected ? (selected.text || "") : "";
-      }
-
+      const items = getCurrentItems();
+      currentTarget = items[currentIndex] || items[0] || "";
       textViewport.scrollTop = 0;
       renderTarget("");
     }
@@ -974,6 +1034,15 @@
     }
 
     typingInput.addEventListener("input", () => {
+      if (langSelect.value === "hi" && hindiAutoMap && /[a-zA-Z]/.test(typingInput.value)) {
+        const pos = typingInput.selectionStart || typingInput.value.length;
+        const converted = romanToHindi(typingInput.value);
+        if (converted !== typingInput.value) {
+          typingInput.value = converted;
+          typingInput.setSelectionRange(pos, pos);
+        }
+      }
+
       if (!startTime && typingInput.value.length > 0) {
         startTime = Date.now();
         timerId = setInterval(updateStats, 500);
@@ -990,6 +1059,12 @@
       updateStats();
     });
 
+    toggleHindiConvertBtn.addEventListener("click", () => {
+      hindiAutoMap = !hindiAutoMap;
+      toggleHindiConvertBtn.textContent = hindiAutoMap ? "🔤 Hindi Auto-Map: ON" : "🔤 Hindi Auto-Map: OFF";
+      toggleHindiConvertBtn.className = hindiAutoMap ? "success" : "warn";
+    });
+
     langSelect.addEventListener("change", () => {
       applyLanguageUI();
       populateLessons();
@@ -997,16 +1072,16 @@
     });
 
     lessonSelect.addEventListener("change", () => {
-      syncPassageSelector();
+      currentIndex = 0;
+      renderItemPills();
       resetSession();
     });
 
-    passageSelect.addEventListener("change", resetSession);
-
-    document.getElementById("nextPassageBtn").addEventListener("click", () => {
-      const len = passageSelect.options.length;
-      if (!len) return;
-      passageSelect.selectedIndex = (passageSelect.selectedIndex + 1) % len;
+    document.getElementById("nextItemBtn").addEventListener("click", () => {
+      const items = getCurrentItems();
+      if (!items.length) return;
+      currentIndex = (currentIndex + 1) % items.length;
+      renderItemPills();
       resetSession();
     });
 
@@ -1034,8 +1109,10 @@
     });
 
     document.getElementById("saveResultBtn").addEventListener("click", () => {
+      const list = getAllLessons(langSelect.value);
+      const selected = list[lessonSelect.value] || list[0];
       profileData.history.push({
-        lesson: getActiveLabel(),
+        lesson: `${selected ? selected.title : "Level"} (#${currentIndex + 1})`,
         wpm: parseInt(wpmVal.textContent, 10) || 0,
         acc: parseInt(accVal.textContent, 10) || 100,
         time: parseInt(timeVal.textContent, 10) || 0,
@@ -1055,14 +1132,16 @@
       if (!bodyInput) return;
 
       const lang = langSelect.value;
+      const lines = bodyInput.split(/\n+/).map(s => s.trim()).filter(Boolean);
       customLessons.push({
         lang,
-        title: titleInput || ("Custom: " + bodyInput.slice(0, 22) + "..."),
-        text: bodyInput
+        title: titleInput || ("Custom: " + bodyInput.slice(0, 20) + "..."),
+        items: lines.length ? lines : [bodyInput]
       });
       populateLessons();
       lessonSelect.value = String(getAllLessons(lang).length - 1);
-      syncPassageSelector();
+      currentIndex = 0;
+      renderItemPills();
       document.getElementById("customBox").classList.remove("open");
       document.getElementById("customTitle").value = "";
       document.getElementById("customTextInput").value = "";
