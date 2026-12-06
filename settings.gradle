@@ -1,0 +1,2 @@
+rootProject.name = 'Typing Teacher'
+include ':app'
