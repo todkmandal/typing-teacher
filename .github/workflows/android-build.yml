@@ -28,21 +28,13 @@ jobs:
 
       - name: Build Release AAB and APK
         env:
-          STORE_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+          ANDROID_STORE_FILE: app/signing.keystore
+          ANDROID_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          chmod +x ./gradlew || true
-          if [ -f "./gradlew" ]; then
-            ./gradlew bundleRelease assembleRelease \
-              -Pandroid.injected.signing.store.file=app/signing.keystore \
-              -Pandroid.injected.signing.store.password="$STORE_PASS" \
-              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-              -Pandroid.injected.signing.key.password="$KEY_PASS"
-          else
-            echo "Gradle wrapper not found in repository yet."
-            exit 1
-          fi
+          chmod +x ./gradlew
+          ./gradlew bundleRelease assembleRelease
 
       - name: Upload AAB and APK Artifacts
         uses: actions/upload-artifact@v4
