@@ -1,4 +1,4 @@
-name: Build Android TWA (AAB & APK)
+name: Build Offline Android WebView (AAB & APK)
 
 on:
   workflow_dispatch:
@@ -38,6 +38,31 @@ jobs:
           echo "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           echo "$ANDROID_SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
 
+      - name: Copy Web Files into Android Assets
+        run: |
+          rm -rf app/src/main/assets/www
+          mkdir -p app/src/main/assets/www
+
+          # यदि dist या public फोल्डर में index.html है तो उसे लें, वरना रिपॉजिटरी रूट की वेब फाइलें कॉपी करें
+          if [ -f "dist/index.html" ]; then
+            cp -r dist/* app/src/main/assets/www/
+          elif [ -f "public/index.html" ]; then
+            cp -r public/* app/src/main/assets/www/
+          else
+            for item in *; do
+              case "$item" in
+                app|gradle|gradlew|gradlew.bat|build.gradle|build.gradle.kts|settings.gradle|settings.gradle.kts|local.properties|README.md|LICENSE)
+                  ;;
+                *)
+                  cp -r "$item" app/src/main/assets/www/
+                  ;;
+              esac
+            done
+          fi
+
+          echo "Files in assets/www:"
+          ls -la app/src/main/assets/www
+
       - name: Decode Keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -59,7 +84,7 @@ jobs:
       - name: Upload AAB and APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: typing-teacher-android-builds
+          name: typing-teacher-offline-builds
           path: |
             app/build/outputs/bundle/release/*.aab
             app/build/outputs/apk/release/*.apk
