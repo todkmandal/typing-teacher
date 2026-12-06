@@ -1,0 +1,33 @@
+{
+  "packageId": "io.github.todkmandal.twa",
+  "host": "todkmandal.github.io",
+  "name": "Typing Teacher",
+  "launcherName": "टाइपिंग टीचर",
+  "display": "standalone",
+  "themeColor": "#0F172A",
+  "navigationColor": "#0F172A",
+  "backgroundColor": "#0F172A",
+  "startUrl": "/typing-teacher/",
+  "iconUrl": "https://todkmandal.github.io/typing-teacher/icon-512.png",
+  "maskableIconUrl": "https://todkmandal.github.io/typing-teacher/icon-512.png",
+  "signingKey": {
+    "path": "./app/signing.keystore",
+    "alias": "my-key-alias"
+  },
+  "appVersionCode": 1,
+  "appVersionName": "1.0.0",
+  "enableNotifications": false,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://todkmandal.github.io/typing-teacher/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://todkmandal.github.io/typing-teacher/",
+  "minSdkVersion": 21
+}
